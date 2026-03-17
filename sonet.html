@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>Sonet – Pakistan Ka Trusted Earning Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --G1:#6366f1;--G2:#4338ca;--GD:#1e1b4b;--GX:#0f0e2e;
+  --Y1:#f59e0b;--Y2:#b45309;
+  --R1:#ef4444;--R2:#b91c1c;
+  --B1:#0891b2;--B2:#0e7490;
+  --P1:#a855f7;--P2:#7c3aed;
+  --bg:#f5f3ff;--gray:#6b7280;
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);overflow-x:hidden}
+input,select,textarea{font-family:'Nunito',sans-serif;width:100%;padding:.85rem 1.1rem;border:2px solid #ddd6fe;border-radius:14px;font-size:.92rem;background:#faf9ff;color:#111;outline:none;transition:all .2s}
+input:focus,select:focus{border-color:var(--G1);box-shadow:0 0 0 4px rgba(99,102,241,.12)}
+.lbl{display:block;font-size:.82rem;font-weight:800;color:var(--GD);margin-bottom:6px}
+.pg{display:none;min-height:100vh;animation:pgIn .3s ease}
+.pg.on{display:block}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:none;border-radius:50px;padding:.75rem 1.6rem;font-family:'Nunito',sans-serif;font-weight:800;font-size:.88rem;cursor:pointer;transition:all .18s;white-space:nowrap;text-decoration:none}
+.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}.btn:active{transform:scale(.95)}
+.btn-G{background:linear-gradient(135deg,var(--G1),var(--G2));color:#fff;box-shadow:0 4px 16px rgba(99,102,241,.45)}
+.btn-D{background:linear-gradient(135deg,var(--GD),#312e81);color:#fff;box-shadow:0 4px 16px rgba(10,74,42,.45)}
+.btn-Y{background:linear-gradient(135deg,var(--Y1),var(--Y2));color:#fff;box-shadow:0 4px 16px rgba(245,158,11,.5)}
+.btn-R{background:linear-gradient(135deg,var(--R1),var(--R2));color:#fff;box-shadow:0 4px 16px rgba(239,68,68,.4)}
+.btn-B{background:linear-gradient(135deg,var(--B1),var(--B2));color:#fff;box-shadow:0 4px 16px rgba(59,130,246,.4)}
+.btn-P{background:linear-gradient(135deg,var(--P1),var(--P2));color:#fff;box-shadow:0 4px 16px rgba(139,92,246,.4)}
+.btn-out{background:transparent;color:var(--GD);border:2.5px solid var(--G1);box-shadow:none}
+.btn-ghost{background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn-sm{padding:.48rem 1.1rem;font-size:.79rem}
+.btn-lg{padding:1rem 2.4rem;font-size:1rem}
+.btn-full{width:100%;padding:1rem;border-radius:14px;justify-content:center}
+.card{background:#fff;border-radius:20px;padding:1.4rem;box-shadow:0 4px 22px rgba(10,74,42,.08);border:1.5px solid #ede9fe}
+.hl{transition:transform .2s,box-shadow .2s;cursor:pointer}
+.hl:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(10,74,42,.16)!important}
+.al{border-radius:14px;padding:1rem 1.2rem;margin-bottom:1rem;font-size:.84rem;font-weight:700;line-height:1.75;border:2px solid}
+.al-warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.al-info{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
+.al-ok{background:#f5f3ff;border-color:var(--G1);color:#3730a3}
+.al-err{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.nav{background:linear-gradient(135deg,var(--GX),var(--GD),#312e81);height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:300;box-shadow:0 4px 28px rgba(5,46,22,.65)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:900;color:#fff}
+.nav-logo em{color:#c4b5fd;font-style:normal}
+.dnav{background:linear-gradient(135deg,#0f0e2e,#1e1b4b);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:300;box-shadow:0 4px 20px rgba(5,46,22,.5)}
+.tabs{background:#fff;border-bottom:2.5px solid #ede9fe;padding:0 3%;display:flex;gap:.2rem;overflow-x:auto;position:sticky;top:60px;z-index:100;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:.46rem 1rem;border-radius:50px;font-weight:800;font-size:.76rem;cursor:pointer;border:none;background:transparent;color:var(--gray);font-family:'Nunito',sans-serif;white-space:nowrap;margin:.4rem 0;transition:all .18s}
+.tab.on{background:linear-gradient(135deg,var(--GD),#312e81);color:#fff}
+#toast{position:fixed;top:16px;right:16px;z-index:9999;padding:.9rem 1.5rem;border-radius:16px;font-weight:800;font-size:.85rem;color:#fff;max-width:300px;line-height:1.5;display:none;pointer-events:none;animation:tIn .3s ease}
+@keyframes tIn{from{opacity:0;transform:translateX(110%)}to{opacity:1;transform:translateX(0)}}
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}
+.ovl.on{display:flex}
+.mbox{background:#fff;border-radius:22px;padding:2rem;max-width:440px;width:100%;max-height:92vh;overflow-y:auto;animation:pgIn .3s ease}
+#ivOvl{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:9998;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+#ivOvl.on{display:flex}
+#ivOvl img{max-width:95%;max-height:92vh;border-radius:14px;object-fit:contain}
+.pill{padding:.26rem .85rem;border-radius:50px;font-size:.71rem;font-weight:800;white-space:nowrap;display:inline-block}
+.ss-drop{border:2.5px dashed var(--G1);border-radius:14px;padding:1.5rem;text-align:center;background:#f5f3ff;display:block;cursor:pointer;transition:background .2s}
+.ss-drop:hover{background:#ede9fe}
+.cbox{display:flex;flex-direction:column;border-radius:20px;border:1.5px solid #ede9fe;overflow:hidden;background:#fff}
+.chead{background:linear-gradient(135deg,var(--GX),#166534);padding:.9rem 1.2rem;display:flex;align-items:center;gap:.85rem;flex-shrink:0}
+.cmsgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem;background:#f3fdf5;height:360px}
+.cmsgs::-webkit-scrollbar{width:3px}.cmsgs::-webkit-scrollbar-thumb{background:var(--G1);border-radius:4px}
+.cfoot{padding:.8rem 1rem;border-top:2px solid #e5f7ed;display:flex;gap:.55rem;align-items:center;background:#fff;flex-shrink:0}
+.bub{max-width:76%;padding:.72rem 1rem;border-radius:18px;font-size:.86rem;line-height:1.55;word-break:break-word}
+.bub img{display:block;max-width:220px;width:100%;border-radius:10px;cursor:pointer}
+.bme{background:linear-gradient(135deg,var(--G1),var(--G2));color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.bthem{background:#fff;color:#111;border:1.5px solid #ede9fe;border-bottom-left-radius:5px;align-self:flex-start}
+.btime{font-size:.59rem;opacity:.5;margin-top:.28rem;text-align:right}
+#adBar{height:9px;border-radius:50px;background:linear-gradient(90deg,var(--G1),var(--Y1),var(--R1));width:0%;transition:width 1s linear}
+.hero{background:linear-gradient(150deg,#050418,var(--GX),var(--GD),#312e81);padding:75px 5% 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-20%;right:-8%;width:550px;height:550px;background:radial-gradient(circle,rgba(196,181,253,.1),transparent 65%);border-radius:50%;pointer-events:none}
+/* LOADING SCREEN */
+#loadScreen{position:fixed;inset:0;background:linear-gradient(135deg,#0f0e2e,#1e1b4b);display:flex;align-items:center;justify-content:center;z-index:9999;flex-direction:column;gap:1rem}
+#loadScreen.hide{display:none}
+.spinner{width:48px;height:48px;border:4px solid rgba(196,181,253,.3);border-top-color:#c4b5fd;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@media(max-width:600px){.g4{grid-template-columns:repeat(2,1fr)!important}.g5{grid-template-columns:repeat(2,1fr)!important}.hero h1{font-size:2rem!important}}
+
+
+/* ── LUCKY WHEEL ── */
+.wheel-wrap{position:relative;width:300px;height:300px;margin:0 auto}
+.wheel-canvas{border-radius:50%;box-shadow:0 8px 32px rgba(99,102,241,.4)}
+.wheel-pointer{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:2rem;z-index:10;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.wheel-btn{width:60px;height:60px;border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,#f59e0b,#b45309);border:4px solid #fff;color:#fff;font-weight:900;font-size:.75rem;cursor:pointer;box-shadow:0 4px 16px rgba(245,158,11,.6);z-index:10;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif}
+@keyframes wheelSpin{0%{transform:rotate(0deg)}100%{transform:rotate(var(--spin-deg))}}
+.spinning{animation:wheelSpin var(--spin-dur,4s) cubic-bezier(.17,.67,.12,.99) forwards}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loadScreen">
+  <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:#fff">Sonet</div>
+  <div class="spinner"></div>
+  <div style="color:rgba(255,255,255,.6);font-size:.84rem">Loading...</div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- IMAGE VIEWER -->
+<div id="ivOvl" onclick="this.classList.remove('on')">
+  <img id="ivImg" src="" alt="">
+</div>
+
+<!-- ══════════════════ PAGE: HOME ══════════════════ -->
+<div id="pg-home" class="pg on">
+  <nav class="nav">
+    <div class="nav-logo">Sonet</div>
+    <div style="display:flex;gap:.5rem;align-items:center">
+      <button class="btn btn-Y btn-sm" onclick="go('pg-login')">🔑 Login</button>
+      <button class="btn btn-G btn-sm" onclick="go('pg-register')" style="background:linear-gradient(135deg,#6366f1,#4338ca)">🚀 Register</button>
+      <button class="btn btn-ghost btn-sm" onclick="go('pg-adminlogin')" style="padding:.42rem .8rem;font-size:.74rem">⚙️ Admin</button>
+    </div>
+  </nav>
+  <div class="hero">
+    <div style="position:relative;z-index:2;max-width:700px;margin:0 auto">
+      <div style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(196,181,253,.18);color:#c4b5fd;padding:.36rem 1.2rem;border-radius:50px;font-size:.75rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:1.4rem;border:1px solid rgba(196,181,253,.3)">
+        <span style="width:8px;height:8px;background:#22c55e;border-radius:50%;animation:blink 1.5s infinite"></span>
+        Pakistan Ka Trusted Earning Platform
+      </div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2.1rem,5vw,3.5rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:1.2rem">
+        Sonet — Invest Karein, Daily Kamayein,<br><span style="color:#c4b5fd;font-style:italic">Refer Karein, PKR 50 Bonus Paayein!</span>
+      </h1>
+      <p style="color:rgba(255,255,255,.75);font-size:.98rem;line-height:1.85;margin-bottom:2.3rem;max-width:560px;margin-left:auto;margin-right:auto">
+        PKR 500 se shuru karein • Rozana ads dekh kar kamayein • Referral plan approve ho to PKR 50 bonus! • Har Sunday withdraw!
+      </p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-G btn-lg" onclick="go('pg-register')" style="font-size:1.05rem;padding:1.1rem 2.7rem;box-shadow:0 8px 28px rgba(99,102,241,.55)">🚀 Free Join Karein!</button>
+        <button class="btn btn-Y btn-lg" onclick="go('pg-login')" style="font-size:1.05rem;padding:1.1rem 2.7rem">🔑 Login Karein</button>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:960px;margin:0 auto;padding:2.8rem 5% 1rem">
+    <div class="g4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem">
+      <div class="card hl" style="text-align:center;background:linear-gradient(135deg,var(--G1),var(--G2));border:none"><div style="font-size:2rem">👥</div><div style="font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:#fff" id="stat-users">500+</div><div style="color:rgba(255,255,255,.8);font-size:.76rem;font-weight:700">Active Members</div></div>
+      <div class="card hl" style="text-align:center;background:linear-gradient(135deg,var(--P1),var(--P2));border:none"><div style="font-size:2rem">💎</div><div style="font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:#fff">PKR 500</div><div style="color:rgba(255,255,255,.8);font-size:.76rem;font-weight:700">Min Investment</div></div>
+      <div class="card hl" style="text-align:center;background:linear-gradient(135deg,var(--B1),var(--B2));border:none"><div style="font-size:2rem">📈</div><div style="font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:#fff">Daily</div><div style="color:rgba(255,255,255,.8);font-size:.76rem;font-weight:700">Profit Milta Hai</div></div>
+      <div class="card hl" style="text-align:center;background:linear-gradient(135deg,var(--Y1),var(--Y2));border:none"><div style="font-size:2rem">💸</div><div style="font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:#fff">Sunday</div><div style="color:rgba(255,255,255,.8);font-size:.76rem;font-weight:700">Withdraw Day</div></div>
+    </div>
+  </div>
+  <div style="max-width:960px;margin:0 auto;padding:0 5% 3rem">
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.9rem;text-align:center;color:var(--GD);margin-bottom:.4rem;margin-top:2rem">💎 Investment Plans</h2>
+    <p style="text-align:center;color:var(--gray);margin-bottom:1.8rem;font-size:.88rem">Jitna invest, utna profit!</p>
+    <div class="g5" id="hplans" style="display:grid;grid-template-columns:repeat(5,1fr);gap:1rem"></div>
+    <div class="card" style="margin-top:1rem;background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fde68a;text-align:center;padding:.9rem">
+      <span style="color:#92400e;font-weight:800;font-size:.86rem">📅 Mon–Sat: Earning Active &nbsp;|&nbsp; 🏖️ Sunday: Sirf Withdraw</span>
+    </div>
+  </div>
+  <div style="background:linear-gradient(135deg,#0f0e2e,#1e1b4b);padding:4rem 5%;text-align:center">
+    <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:#fff;margin-bottom:.8rem">Aaj Hi Join Karein!</h2>
+    <button class="btn btn-G btn-lg" onclick="go('pg-register')" style="font-size:1.05rem;padding:1.1rem 2.8rem;box-shadow:0 8px 28px rgba(99,102,241,.55)">🚀 Free Register →</button>
+  </div>
+  <footer style="background:#0f0e2e;padding:1.8rem 5%;text-align:center;color:rgba(255,255,255,.3);font-size:.76rem">
+    © 2025 Sonet. All Rights Reserved.
+  </footer>
+</div>
+
+<!-- ══════════════════ PAGE: LOGIN ══════════════════ -->
+<div id="pg-login" class="pg">
+  <div style="min-height:100vh;background:linear-gradient(150deg,#050418,var(--GX),var(--GD),#312e81);display:flex;flex-direction:column">
+    <div style="padding:1.2rem 5%;display:flex;justify-content:space-between;align-items:center">
+      <div class="nav-logo" style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff">Sonet</div>
+      <button class="btn btn-ghost btn-sm" onclick="go('pg-home')">← Home</button>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:2rem">
+      <div class="card" style="max-width:420px;width:100%;padding:2.5rem;border-radius:24px">
+        <div style="text-align:center;margin-bottom:2rem">
+          <div style="width:78px;height:78px;background:linear-gradient(135deg,var(--G1),var(--G2));border-radius:22px;display:flex;align-items:center;justify-content:center;margin:0 auto .9rem;box-shadow:0 10px 30px rgba(99,102,241,.5)">
+            <span style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:#fff">Sonet</span>
+          </div>
+          <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--GD)">Login Karein</h2>
+          <p style="color:var(--gray);font-size:.84rem;margin-top:.3rem">Apne account mein login karein</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div><label class="lbl">📱 WhatsApp Number</label><input id="lPhone" type="tel" placeholder="03xxxxxxxxx" onkeydown="if(event.key==='Enter')doLogin()"></div>
+          <div><label class="lbl">🔒 Password</label><input id="lPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+          <div id="loginErr" class="al al-err" style="display:none"></div>
+          <button class="btn btn-D btn-full" style="font-size:.98rem;margin-top:.3rem" onclick="doLogin()" id="loginBtn">🔑 Login Karein →</button>
+          <div style="background:linear-gradient(135deg,#f0fdf4,#ede9fe);border-radius:14px;padding:1rem;border:2.5px solid var(--G1);display:flex;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap">
+            <span style="color:var(--gray);font-size:.84rem">Naya account?</span>
+            <button class="btn btn-G btn-sm" onclick="go('pg-register')" style="background:linear-gradient(135deg,#6366f1,#4338ca)">🚀 Register</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PAGE: REGISTER ══════════════════ -->
+<div id="pg-register" class="pg">
+  <div style="min-height:100vh;background:linear-gradient(150deg,#050418,var(--GX),var(--GD),#312e81);display:flex;flex-direction:column">
+    <div style="padding:1.2rem 5%;display:flex;justify-content:space-between;align-items:center">
+      <div class="nav-logo" style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff">Sonet</div>
+      <button class="btn btn-ghost btn-sm" onclick="go('pg-home')">← Home</button>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:2rem">
+      <div class="card" style="max-width:440px;width:100%;padding:2.2rem;border-radius:24px">
+        <div style="margin-bottom:1.2rem"></div>
+        <div id="rs1">
+          <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--GD);margin-bottom:1.4rem;text-align:center">Account Banayein</h2>
+          <div style="display:flex;flex-direction:column;gap:.95rem">
+            <div><label class="lbl">👤 Naam</label><input id="rName" placeholder="Muhammad Ali"></div>
+            <div><label class="lbl">📱 WhatsApp Number</label><input id="rPhone" type="tel" placeholder="03xxxxxxxxx"></div>
+            <div><label class="lbl">🔒 Password (6+)</label><input id="rPass" type="password" placeholder="Strong password"></div>
+            <div><label class="lbl">🔗 Referral Code (optional)</label><input id="rRef" placeholder="Referral code (eg. Sd34t)"></div>
+            <div id="regErr" class="al al-err" style="display:none"></div>
+            <button class="btn btn-D btn-full" style="font-size:.95rem" onclick="rNext()" id="regBtn">🚀 Register Karein</button>
+            <div style="background:#f5f3ff;border-radius:12px;padding:.9rem;border:2px solid var(--G1);display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap">
+              <span style="color:var(--gray);font-size:.82rem">Pehle se account?</span>
+              <button class="btn btn-Y btn-sm" onclick="go('pg-login')">🔑 Login</button>
+            </div>
+          </div>
+        </div>
+        <div id="rs2" style="display:none"></div>
+        </div>
+        <div id="rs3" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PAGE: DASHBOARD ══════════════════ -->
+<div id="pg-dash" class="pg">
+  <div class="dnav">
+    <div class="nav-logo" style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:#fff">Sonet</div>
+    <div style="display:flex;align-items:center;gap:.55rem">
+      <span id="sunPill" style="display:none;background:linear-gradient(135deg,var(--Y1),var(--Y2));color:#fff;padding:.22rem .8rem;border-radius:50px;font-size:.7rem;font-weight:800">📅 Weekend</span>
+      <span style="width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block;animation:blink 2s infinite" title="Auto-refresh active"></span>
+      <span id="dBal" class="pill" style="background:rgba(196,181,253,.22);color:#c4b5fd;border:1px solid rgba(196,181,253,.35);font-size:.82rem">💰 PKR 0</span>
+      <button onclick="manualRefresh()" style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem" title="Refresh">🔄</button>
+      <button class="btn btn-ghost btn-sm" onclick="doLogout()" style="font-size:.74rem;padding:.38rem .82rem">Logout</button>
+    </div>
+  </div>
+  <div class="tabs" id="dtabs"></div>
+  <div style="padding:1.3rem 4%;max-width:860px;margin:0 auto" id="dcontent"></div>
+</div>
+
+<!-- ══════════════════ PAGE: ADMIN LOGIN ══════════════════ -->
+<div id="pg-adminlogin" class="pg">
+  <div style="min-height:100vh;background:linear-gradient(150deg,#050418,var(--GX),var(--GD));display:flex;align-items:center;justify-content:center;padding:2rem">
+    <div class="card" style="max-width:370px;width:100%;padding:2.3rem;border-radius:24px">
+      <div style="text-align:center;margin-bottom:1.8rem">
+        <div style="width:66px;height:66px;background:linear-gradient(135deg,var(--Y1),var(--Y2));border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto .8rem;font-size:1.9rem">⚙️</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--GD)">Admin Panel</h2>
+      </div>
+      <input id="apass" type="password" placeholder="Admin Password" style="margin-bottom:1rem" onkeydown="if(event.key==='Enter')doAdminLogin()">
+      <div style="display:flex;gap:.7rem">
+        <button class="btn btn-D" style="flex:1;padding:.9rem;border-radius:14px" onclick="doAdminLogin()">🔓 Login</button>
+        <button class="btn btn-out" style="flex:1;padding:.9rem;border-radius:14px" onclick="go('pg-home')">← Back</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PAGE: ADMIN PANEL ══════════════════ -->
+<div id="pg-admin" class="pg">
+  <div class="dnav">
+    <div class="nav-logo" style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:#fff">⚙️ Admin <em style="color:#c4b5fd;font-style:normal">Panel</em></div>
+    <div style="display:flex;align-items:center;gap:.55rem">
+      <span id="apend" class="pill" style="display:none;background:linear-gradient(135deg,var(--R1),var(--R2));color:#fff"></span>
+      <button class="btn btn-ghost btn-sm" onclick="go('pg-home')" style="font-size:.74rem;padding:.38rem .82rem">← Exit</button>
+    </div>
+  </div>
+  <div class="tabs" id="atabs"></div>
+  <div style="padding:1.3rem 4%;max-width:920px;margin:0 auto" id="acontent"></div>
+</div>
+
+<!-- PAY MODAL -->
+<div id="payOvl" class="ovl">
+  <div class="mbox">
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="font-size:3.2rem">💳</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--GD);margin-top:.4rem">Plan Payment</h3>
+      <p style="color:var(--gray);font-size:.84rem" id="pmLbl">–</p>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--GX),#166534);border-radius:18px;padding:1.6rem;text-align:center;color:#fff;margin-bottom:1.2rem">
+      <div style="opacity:.65;font-size:.78rem;margin-bottom:.4rem">💚 Easypaisa Number</div>
+      <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;letter-spacing:5px;color:#c4b5fd">03273003414</div>
+      <div style="font-weight:800;margin-top:.35rem;opacity:.9">Muhammad Shahzad</div>
+      <div style="margin-top:1rem;background:rgba(196,181,253,.2);border:1.5px solid rgba(196,181,253,.4);border-radius:50px;padding:.6rem 1.8rem;display:inline-block;font-weight:900;font-size:1.15rem" id="pmAmt">PKR 500</div>
+    </div>
+    <div class="al al-warn" style="font-size:.82rem;line-height:1.9"><b>📋 Steps:</b><br>1️⃣ Upar Easypaisa number par amount bhejein<br>2️⃣ Payment ka screenshot lein<br>3️⃣ Neeche upload karein<br>4️⃣ Admin approve karega → earning shuru! ✅</div>
+    <label class="lbl">📸 Payment Screenshot</label>
+    <label for="pmFile" class="ss-drop" id="pmDrop">
+      <div style="font-size:2.2rem">📷</div>
+      <div style="color:var(--GD);font-weight:800;font-size:.86rem;margin-top:.4rem">Tap – Screenshot Upload</div>
+      <div style="color:var(--gray);font-size:.74rem;margin-top:.2rem">Screenshot se jaldi approve hoga</div>
+    </label>
+    <input type="file" id="pmFile" accept="image/*" style="display:none" onchange="pmPick(this)">
+    <div id="pmPrev" style="display:none;position:relative;margin-top:.6rem">
+      <img id="pmImg" style="width:100%;max-height:190px;object-fit:cover;border-radius:14px;border:2.5px solid var(--G1)">
+      <button onclick="pmClear()" style="position:absolute;top:8px;right:8px;background:var(--R1);color:#fff;border:none;border-radius:50px;width:28px;height:28px;cursor:pointer;font-weight:800">✕</button>
+    </div>
+    <div style="display:flex;gap:.8rem;margin-top:1.3rem">
+      <button class="btn btn-out" style="flex:1;padding:.9rem;border-radius:14px" onclick="closePayM()">Cancel</button>
+      <button class="btn btn-D" style="flex:2;padding:.9rem;border-radius:14px" id="paySubmitBtn" onclick="submitPlan()">✅ Request Bhejein</button>
+    </div>
+  </div>
+</div>
+
+<!-- AD MODAL -->
+<div id="adOvl" class="ovl">
+  <div class="mbox" style="text-align:center;max-width:390px">
+    <div style="font-size:3rem;margin-bottom:.9rem" id="adE">📱</div>
+    <div id="adCard" style="background:#e11d48;color:#fff;padding:1.2rem;border-radius:18px;margin-bottom:1.2rem">
+      <div style="font-size:.7rem;font-weight:800;letter-spacing:2px;opacity:.8;text-transform:uppercase" id="adBr">BRAND</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;margin:.4rem 0" id="adTi">Title</div>
+      <div style="font-size:.87rem;opacity:.9" id="adDe">Desc</div>
+    </div>
+    <div id="adTs">
+      <div style="background:#e5e7eb;border-radius:50px;height:9px;overflow:hidden;margin-bottom:.9rem"><div id="adBar"></div></div>
+      <div style="color:var(--gray);font-size:.88rem" id="adCd">⏳ 15 second...</div>
+    </div>
+    <button id="adBtn" class="btn btn-G btn-full" style="display:none" onclick="claimAd()">🎁 Claim!</button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   CONFIG & PLANS
+═══════════════════════════════════════════════ */
+const C={
+  adminPass:'shahzad@admin2025',
+  ep:'03273003414',
+  adminName:'Muhammad Shahzad',
+  wa:'923273003414',
+};
+const PLANS=[
+  {id:'p1500',lb:'PKR 1,500', amt:1500, d:45, w:225, c:'#0891b2',bg:'#ecfeff',sh:'rgba(8,145,178,.3)'},
+  {id:'p3k',  lb:'PKR 3,000', amt:3000, d:100,w:500, c:'#7c3aed',bg:'#f5f3ff',sh:'rgba(124,58,237,.3)'},
+  {id:'p5k',  lb:'PKR 5,000', amt:5000, d:160,w:800, c:'#be185d',bg:'#fdf2f8',sh:'rgba(190,24,93,.3)'},
+];
+const ADS=[
+  {id:1,br:'Jazz',     ti:'Jazz Super Offer',   de:'Unlimited calls PKR 15/din',c:'#e11d48',e:'📱'},
+  {id:2,br:'Easypaisa',ti:'Easypaisa Ka Fayda', de:'Free transfer + bonus!',   c:'#16a34a',e:'💚'},
+  {id:3,br:'Daraz',    ti:'Daraz Sale!',         de:'70% off top brands!',      c:'#f97316',e:'🛍️'},
+  {id:4,br:'Telenor',  ti:'Telenor 4G',          de:'10GB sirf PKR 99!',        c:'#0ea5e9',e:'📶'},
+  {id:5,br:'Sonet Invest',ti:'Invest & Earn',        de:'Doston ko bhi batao!',     c:'#7c3aed',e:'💰'},
+];
+
+/* ═══════════════════════════════════════════════
+   SUPABASE DATABASE
+   Real backend — sab devices par sync!
+═══════════════════════════════════════════════ */
+const SUPA_URL = 'https://vpwfrkptjkbkeiajadxr.supabase.co';
+const SUPA_KEY = 'sb_publishable_5nESwJYpulsnaEKD3B_b8g_ijbr7bvB';
+
+// Local storage for session only
+const LS = {
+  g:(k,d=null)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},
+  s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+};
+
+// Supabase REST API helper
+async function supa(table, method='GET', body=null, query='') {
+  try {
+    const url = `${SUPA_URL}/rest/v1/${table}${query}`;
+    const opts = {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPA_KEY,
+        'Authorization': `Bearer ${SUPA_KEY}`,
+        'Prefer': method==='POST' ? 'return=representation' : 'return=minimal'
+      }
+    };
+    if (body) opts.body = JSON.stringify(body);
+    const res = await fetch(url, opts);
+    if (!res.ok) {
+      const err = await res.text();
+      console.error('Supabase error:', err);
+      return null;
+    }
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
+  } catch(e) {
+    console.error('Supabase fetch error:', e);
+    return null;
+  }
+}
+
+// DB abstraction using Supabase
+const DB = {
+  getUser: async (phone) => {
+    const r = await supa('users', 'GET', null, `?phone=eq.${encodeURIComponent(phone)}&limit=1`);
+    if (!r || !r[0]) return null;
+    return supaToUser(r[0]);
+  },
+  getAllUsers: async () => {
+    const r = await supa('users', 'GET', null, '?limit=1000');
+    if (!r) return {};
+    const obj = {};
+    r.forEach(u => { obj[phoneKey(u.phone)] = supaToUser(u); });
+    return obj;
+  },
+  saveUser: async (phone, data) => {
+    const ex = await supa('users','GET',null,`?phone=eq.${encodeURIComponent(phone)}&limit=1`);
+    const row = userToSupa(data, phone);
+    if (ex && ex[0]) {
+      return await supa('users', 'PATCH', row, `?phone=eq.${encodeURIComponent(phone)}`);
+    } else {
+      return await supa('users', 'POST', row);
+    }
+  },
+  pushPlanReq: async (data) => {
+    return await supa('plan_requests', 'POST', {
+      user_phone: data.user, u_name: data.uName, plan: data.plan,
+      plan_id: data.planId, amt: data.amt, ss: data.ss, st: data.st || 'pending'
+    });
+  },
+  getPlanReqs: async () => {
+    const r = await supa('plan_requests','GET',null,'?order=created_at.desc&limit=200');
+    return (r||[]).map(x=>({
+      id: x.id, user: x.user_phone, uName: x.u_name,
+      plan: x.plan, planId: x.plan_id, amt: x.amt, ss: x.ss, st: x.st, date: x.created_at
+    }));
+  },
+  updatePlanReq: async (id, data) => {
+    return await supa('plan_requests','PATCH',data,`?id=eq.${id}`);
+  },
+  pushWithdrawReq: async (data) => {
+    return await supa('withdraw_requests','POST',{
+      user_phone: data.user, u_name: data.uName,
+      amt: data.amt, mth: data.mth, acc: data.acc, st: 'pending'
+    });
+  },
+  getWithdrawReqs: async () => {
+    const r = await supa('withdraw_requests','GET',null,'?order=created_at.desc&limit=200');
+    return (r||[]).map(x=>({
+      id: x.id, user: x.user_phone, uName: x.u_name,
+      amt: x.amt, mth: x.mth, acc: x.acc, st: x.st, date: x.created_at
+    }));
+  },
+  updateWithdrawReq: async (id, data) => {
+    return await supa('withdraw_requests','PATCH',data,`?id=eq.${id}`);
+  },
+};
+
+// Convert Supabase row (snake_case) to JS object (camelCase)
+function supaToUser(r) {
+  if (!r) return null;
+  return {
+    phone: r.phone, name: r.name, pw: r.pw,
+    refBy: r.ref_by, refs: r.refs||[],
+    plan: r.plan, approved: r.approved,
+    bal: r.bal||0, earned: r.earned||0,
+    adsToday: r.ads_today||0, lastAd: r.last_ad, lastCredit: r.last_credit,
+    wReqs: r.w_reqs||[], msgs: r.msgs||[], joined: r.joined,
+  };
+}
+
+// Convert JS object to Supabase row (snake_case)
+function userToSupa(u, phone) {
+  return {
+    phone: phone||u.phone, name: u.name, pw: u.pw,
+    ref_by: u.refBy||null, refs: u.refs||[],
+    plan: u.plan||null, approved: u.approved||false,
+    bal: u.bal||0, earned: u.earned||0,
+    ads_today: u.adsToday||0, last_ad: u.lastAd||null, last_credit: u.lastCredit||null,
+    w_reqs: u.wReqs||[], msgs: u.msgs||[],
+  };
+}
+
+
+
+/* ═══════════════════════════════════════════════
+   GLOBALS
+═══════════════════════════════════════════════ */
+let ME = null; // current user phone
+let ME_DATA = null;
+let pmId = null, pmSS = null;
+let adTmr = null, adSec = 0;
+let dTab = 'home', aTab = 'preqs', aChatPh = null;
+let toastT;
+let unsubscribers = [];
+
+/* ═══════════════════════════════════════════════
+   UTILS
+═══════════════════════════════════════════════ */
+const uid = () => Date.now()+'_'+Math.random().toString(36).slice(2,6);
+// Random referral code: mix of letters and numbers eg. "Sd34t"
+function genRefCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+  let code = '';
+  for(let i=0; i<6; i++) code += chars[Math.floor(Math.random()*chars.length)];
+  return code;
+}
+const nowT = () => new Date().toLocaleTimeString('en-PK',{hour:'2-digit',minute:'2-digit'});
+const todayS = () => new Date().toDateString();
+const isSun = () => new Date().getDay() === 0;
+const isWeekend = () => { const d = new Date().getDay(); return d===0||d===6; }; // Sat=6, Sun=0
+const mkMsg = (from, txt, type='txt') => ({id:uid(), from, txt, type, time:nowT(), read:false});
+const phoneKey = (ph) => ph.replace(/[.#$[\]]/g,'_');
+
+function go(id) {
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+function toast(msg, type='ok') {
+  const el = document.getElementById('toast');
+  const bg = {ok:'linear-gradient(135deg,#16a34a,#15803d)',err:'linear-gradient(135deg,#ef4444,#b91c1c)',warn:'linear-gradient(135deg,#d97706,#92400e)',info:'linear-gradient(135deg,#2563eb,#1d4ed8)'};
+  el.style.background = bg[type]||bg.ok;
+  el.innerHTML = msg; el.style.display='block';
+  el.style.animation='none'; void el.offsetWidth; el.style.animation='tIn .3s ease';
+  clearTimeout(toastT); toastT = setTimeout(()=>el.style.display='none', 3500);
+}
+
+function viewImg(src) {
+  document.getElementById('ivImg').src = src;
+  document.getElementById('ivOvl').classList.add('on');
+}
+
+function setLoading(id, loading, txt='') {
+  const btn = document.getElementById(id);
+  if (!btn) return;
+  btn.disabled = loading;
+  if (loading) btn.innerHTML = '<span class="spinner" style="width:18px;height:18px;border-width:2px"></span>';
+  else if (txt) btn.innerHTML = txt;
+}
+
+/* ═══════════════════════════════════════════════
+   USER HELPERS
+═══════════════════════════════════════════════ */
+async function getUser() {
+  if (!ME) return null;
+  const u = await DB.getUser(ME);
+  ME_DATA = u;
+  return u;
+}
+
+async function saveUser(data) {
+  await DB.saveUser(ME, data);
+  ME_DATA = data;
+}
+
+async function getAllUsers() {
+  return await DB.getAllUsers();
+}
+
+async function getActRefs(u) {
+  if (!u || !u.refs || u.refs.length === 0) return [];
+  const all = await getAllUsers();
+  return (u.refs||[]).filter(r => {
+    const ru = all[phoneKey(r)];
+    return ru?.plan && ru?.approved;
+  });
+}
+
+async function isActive(u) {
+  // Earning plan approve hone par hi shuru — no referral condition
+  return !!(u?.approved && u?.plan);
+}
+
+/* ═══════════════════════════════════════════════
+   HOME PLANS
+═══════════════════════════════════════════════ */
+function renderHP() {
+  document.getElementById('hplans').innerHTML = PLANS.map(p=>`
+    <div class="card hl" style="background:${p.bg};border-color:${p.c}40;box-shadow:0 6px 20px ${p.sh}" onclick="go('pg-register')">
+      <div style="width:44px;height:44px;background:${p.c};border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;margin-bottom:.75rem">💎</div>
+      <div style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:900;color:${p.c};margin-bottom:.25rem">${p.lb}</div>
+      <div style="font-size:.8rem;color:${p.c};font-weight:700">Daily: PKR ${p.d}</div>
+      <div style="font-size:.74rem;color:var(--gray);margin-top:.15rem">Weekly: PKR ${p.w}</div>
+      <div style="margin-top:.8rem;background:${p.c};color:#fff;border-radius:50px;padding:.28rem .8rem;font-size:.7rem;font-weight:800;display:inline-block">Invest →</div>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════════
+   LOGIN
+═══════════════════════════════════════════════ */
+async function doLogin() {
+  const ph = document.getElementById('lPhone').value.trim();
+  const pw = document.getElementById('lPass').value;
+  const errEl = document.getElementById('loginErr');
+  errEl.style.display = 'none';
+  if (!ph||!pw) { errEl.textContent='⚠️ Sab fields bharein'; errEl.style.display=''; return; }
+
+  setLoading('loginBtn', true);
+  try {
+
+    const u = await DB.getUser(ph);
+    if (!u) { errEl.textContent='❌ Account nahi mila'; errEl.style.display=''; return; }
+    if (u.pw !== pw) { errEl.textContent='❌ Password galat hai'; errEl.style.display=''; return; }
+    ME = ph; ME_DATA = u;
+    LS.s('sg_me', ph);
+    toast('✅ Welcome back! 🎉');
+    lastSnapshot = null;
+    startPolling();
+    setTimeout(openDash, 400);
+  } catch(e) {
+    errEl.textContent = '❌ Login failed: ' + (e.message||'Unknown error');
+    errEl.style.display = '';
+  } finally {
+    setLoading('loginBtn', false, '🔑 Login Karein →');
+  }
+}
+
+function doLogout() {
+  stopPolling();
+  stopAdminPolling();
+  ME = null; ME_DATA = null;
+  LS.s('sg_me', null);
+  go('pg-home');
+}
+
+/* ═══════════════════════════════════════════════
+   REGISTER
+═══════════════════════════════════════════════ */
+let rSt = 1;
+function showRS(n) {
+  rSt = n;
+  [1,2,3].forEach(i => document.getElementById('rs'+i).style.display = i===n?'':'none');
+  document.getElementById('rprog').innerHTML = ['📝 Info','💬 WhatsApp','▶️ YouTube'].map((s,i)=>`
+    <div style="flex:1;text-align:center">
+      <div style="height:5px;border-radius:50px;background:${n>i?'linear-gradient(90deg,#22c55e,#15803d)':'#e5e7eb'};margin-bottom:5px;transition:all .3s"></div>
+      <span style="font-size:.67rem;color:${n-1===i?'#16a34a':'var(--gray)'};font-weight:${n-1===i?800:400}">${s}</span>
+    </div>`).join('');
+}
+
+async function rNext() {
+  const n = document.getElementById('rName').value.trim();
+  const p = document.getElementById('rPhone').value.trim();
+  const pw = document.getElementById('rPass').value;
+  const errEl = document.getElementById('regErr');
+  errEl.style.display = 'none';
+  if (!n||!p||!pw) { errEl.textContent='⚠️ Sab fields bharein'; errEl.style.display=''; return; }
+  if (p.length < 11) { errEl.textContent='⚠️ Valid phone number daalein'; errEl.style.display=''; return; }
+  if (pw.length < 6) { errEl.textContent='⚠️ Password 6+ characters hona chahiye'; errEl.style.display=''; return; }
+  setLoading('regBtn', true);
+  try {
+    const existing = await DB.getUser(p);
+    if (existing) { errEl.textContent='❌ Yeh number pehle se registered hai'; errEl.style.display=''; return; }
+    // Direct register — no WhatsApp/YouTube steps
+    await finishReg();
+  } finally {
+    setLoading('regBtn', false, '🚀 Register Karein');
+  }
+}
+
+async function finishReg() {
+  const n = document.getElementById('rName').value.trim();
+  const p = document.getElementById('rPhone').value.trim();
+  const pw = document.getElementById('rPass').value;
+  const r = document.getElementById('rRef').value.trim();
+  const errEl = document.getElementById('regErr');
+
+  try {
+    const allU = await getAllUsers();
+    // Check referral by refCode OR phone
+    let refValidUser = null;
+    if(r) {
+      // Try by refCode first
+      refValidUser = Object.values(allU).find(u=>u.refCode===r);
+      // Fallback: try by phone
+      if(!refValidUser) refValidUser = allU[phoneKey(r)];
+    }
+    const refValid = !!refValidUser;
+    const refUserPhone = refValidUser?.phone || r;
+
+    // Generate unique referral code
+    let refCode = genRefCode();
+    // Make sure it's unique
+    const allForCode = await getAllUsers();
+    while(Object.values(allForCode).some(u=>u.refCode===refCode)) {
+      refCode = genRefCode();
+    }
+
+    const newUser = {
+      name:n, phone:p, pw,
+      refCode,
+      refBy: refValid ? refUserPhone : null,
+      refs:[], plan:null, approved:false,
+      bal:0, earned:0, adsToday:0, lastAd:null, lastCredit:null,
+      wReqs:[], msgs:[], joined:new Date().toISOString(),
+    };
+    await DB.saveUser(p, newUser);
+
+    // Referrer ki refs list update karo — bonus baad mein milega (jab plan approve ho)
+    if (refValid) {
+      const refUser = allU[phoneKey(r)];
+      const updatedRefs = [...(refUser.refs||[]), p];
+      await DB.saveUser(r, {
+        ...refUser,
+        refs: updatedRefs,
+      });
+    }
+
+    toast('🎉 Registration complete! Login karein');
+    setTimeout(()=>go('pg-login'), 1200);
+  } catch(e) {
+    errEl.textContent = '❌ Error: ' + (e.message||'Unknown');
+    errEl.style.display = '';
+    showRS(1);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════════════ */
+async function openDash() {
+  go('pg-dash');
+  await checkDailyCredit();
+  renderDash();
+}
+
+async function checkDailyCredit() {
+  const u = await getUser(); if (!u) return;
+  const pl = PLANS.find(x=>x.id===u.plan);
+  if (!u.approved||!pl||isWeekend()||u.lastCredit===todayS()) return;
+  u.bal = (u.bal||0) + pl.d;
+  u.earned = (u.earned||0) + pl.d;
+  u.lastCredit = todayS();
+  await saveUser(u);
+  toast(`💰 +PKR ${pl.d} daily profit credited!`);
+}
+
+async function renderDash() {
+  const u = await getUser(); if (!u) return;
+  const unr = (u.msgs||[]).filter(m=>m.from==='admin'&&!m.read).length;
+  document.getElementById('dBal').textContent = `💰 PKR ${(u.bal||0).toLocaleString()}`;
+  document.getElementById('sunPill').style.display = isWeekend()?'':'none';
+  const T=[
+    {id:'home',lb:'🏠 Home'},{id:'ads',lb:'📺 Ads'},
+    {id:'plans',lb:'💎 Plans'},{id:'ref',lb:'👥 Referral'},
+    {id:'wheel',lb:'🎡 Lucky Wheel'},
+    {id:'withdraw',lb:'💸 Withdraw'},
+    {id:'chat',lb:`💬 Chat${unr>0?' ('+unr+')':''}`},
+    {id:'hist',lb:'📋 History'},
+  ];
+  document.getElementById('dtabs').innerHTML = T.map(t=>`<button class="tab${dTab===t.id?' on':''}" onclick="swDT('${t.id}')">${t.lb}</button>`).join('');
+  renderDT();
+}
+
+function swDT(id) { dTab=id; if(id==='chat') markRead(); renderDash(); }
+
+async function manualRefresh() {
+  lastSnapshot = null;
+  await checkDailyCredit();
+  renderDash();
+  toast('🔄 Refresh ho gaya!', 'info');
+}
+
+async function markRead() {
+  const u = await getUser(); if (!u) return;
+  u.msgs = (u.msgs||[]).map(m=>m.from==='admin'?{...m,read:true}:m);
+  await saveUser(u);
+}
+
+/* ═══════════════════════════════════════════════
+   DASH CONTENT RENDERER
+═══════════════════════════════════════════════ */
+async function renderDT() {
+  const el = document.getElementById('dcontent');
+  el.innerHTML = `<div style="text-align:center;padding:3rem"><div class="spinner" style="margin:0 auto"></div></div>`;
+
+  const u = await getUser(); if (!u) return;
+  const pl = PLANS.find(x=>x.id===u.plan);
+  const ar = await getActRefs(u);
+  const act = await isActive(u);
+  const sun = isSun();
+  const atsD = u.lastAd===todayS()?(u.adsToday||0):0;
+  const aLeft = Math.max(0,5-atsD);
+  const aRw = pl?Math.round(pl.d*.12):5;
+
+  if (dTab==='home') {
+    el.innerHTML=`<div style="animation:pgIn .3s ease">
+      <div class="card" style="background:linear-gradient(135deg,var(--GX),var(--GD),#312e81);border:none;padding:2rem;margin-bottom:1.2rem">
+        <div style="color:rgba(255,255,255,.6);font-size:.8rem;font-weight:700">Assalam-o-Alaikum 👋</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:#fff;margin:.2rem 0 1.2rem">${u.name}</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem">
+          ${[['💰','Balance','PKR '+(u.bal||0).toLocaleString(),'rgba(196,181,253,.18)'],
+             ['📈','Earned','PKR '+(u.earned||0).toLocaleString(),'rgba(212,175,55,.15)'],
+             ['👥','Refs',ar.length+'/3','rgba(96,165,250,.15)']].map(([ic,l,v,bg])=>
+            `<div style="background:${bg};border-radius:14px;padding:.9rem;border:1px solid rgba(255,255,255,.1)">
+              <div style="font-size:1.3rem">${ic}</div>
+              <div style="color:rgba(255,255,255,.55);font-size:.67rem;margin-top:.2rem">${l}</div>
+              <div style="color:#fff;font-weight:800;font-size:.87rem;margin-top:.1rem">${v}</div>
+            </div>`).join('')}
+        </div>
+      </div>
+      ${!u.plan?'<div class="al al-warn">⚠️ Pehle plan select karein aur payment karein.</div>':""}
+      ${u.plan&&!u.approved?`<div class="al al-info">⏳ Plan admin review mein hai. 1–2 ghante mein approve hoga.<br><small>Easypaisa: ${C.ep} (${C.adminName})</small></div>`:""}
+      
+      ${act&&!sun?`<div class="al al-ok">✅ Earning active! Aaj +PKR ${pl?.d} credit ho gaya.</div>`:""}
+      ${isWeekend()?'<div class="al al-info">📅 Weekend — Earning band. Withdraw & Support day! 💸</div>':""}
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem">
+        <div class="card hl" style="background:linear-gradient(135deg,var(--G1),var(--G2));border:none;padding:1.4rem" onclick="swDT('ads')">
+          <div style="font-size:2.2rem">📺</div><div style="font-weight:900;color:#fff;margin-top:.5rem">Ads</div>
+          <div style="color:rgba(255,255,255,.75);font-size:.75rem;margin-top:.2rem">🚀 Coming Soon!</div>
+        </div>
+        <div class="card hl" style="background:linear-gradient(135deg,var(--B1),var(--B2));border:none;padding:1.4rem" onclick="swDT('ref')">
+          <div style="font-size:2.2rem">👥</div><div style="font-weight:900;color:#fff;margin-top:.5rem">Invite Karein</div>
+          <div style="color:rgba(255,255,255,.75);font-size:.75rem;margin-top:.2rem">Referral share karein</div>
+        </div>
+        <div class="card hl" style="background:${sun?'linear-gradient(135deg,var(--Y1),var(--Y2))':'linear-gradient(135deg,#9ca3af,#6b7280)'};border:none;padding:1.4rem" onclick="swDT('withdraw')">
+          <div style="font-size:2.2rem">💸</div><div style="font-weight:900;color:#fff;margin-top:.5rem">Withdraw</div>
+          <div style="color:rgba(255,255,255,.75);font-size:.75rem;margin-top:.2rem">${sun?'Aaj available!':'Sirf Sunday'}</div>
+        </div>
+        <div class="card hl" style="background:linear-gradient(135deg,var(--P1),var(--P2));border:none;padding:1.4rem" onclick="swDT('chat')">
+          <div style="font-size:2.2rem">💬</div><div style="font-weight:900;color:#fff;margin-top:.5rem">Admin Chat</div>
+          <div style="color:rgba(255,255,255,.75);font-size:.75rem;margin-top:.2rem">Screenshot bhejein</div>
+        </div>
+      </div>
+    </div>`;
+  }
+  else if (dTab==='ads') {
+    el.innerHTML=`<div style="animation:pgIn .3s ease;text-align:center;padding:3rem 1rem">
+      <div style="font-size:5rem;margin-bottom:1rem">📺</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--GD);margin-bottom:.8rem">Ads Feature</h2>
+      <div class="card" style="background:linear-gradient(135deg,#0f0e2e,#1e1b4b);border:none;padding:2rem;max-width:360px;margin:0 auto">
+        <div style="font-size:3rem;margin-bottom:.8rem">🚀</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:#fff;margin-bottom:.5rem">Coming Soon!</div>
+        <div style="color:rgba(255,255,255,.75);font-size:.88rem;line-height:1.75">Yeh feature jald aa raha hai.<br>Stay tuned! 🎉</div>
+      </div>
+    </div>`;
+  }
+  else if (dTab==='plans') {
+    el.innerHTML=`<div style="animation:pgIn .3s ease">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--GD);margin-bottom:.3rem">💎 Investment Plans</h2>
+      <p style="color:var(--gray);font-size:.85rem;margin-bottom:1.2rem">Plan → payment → approve → earning!</p>
+      ${u.plan?`<div class="al ${u.approved?'al-ok':'al-info'}">${u.approved?`✅ ${pl?.lb} active! Roz PKR ${pl?.d} milta hai.`:`⏳ ${pl?.lb} pending. Admin approve karega.`}</div>`:""}
+      <div style="display:flex;flex-direction:column;gap:.9rem">
+        ${PLANS.map(p=>`<div class="card hl" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;border:${u.plan===p.id?`2.5px solid ${p.c}`:'1.5px solid #e5f7ed'};background:${u.plan===p.id?p.bg:'#fff'}">
+          <div style="display:flex;align-items:center;gap:1rem">
+            <div style="width:54px;height:54px;background:${p.c};border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0">💎</div>
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:${p.c}">${p.lb}</div>
+              <div style="font-size:.79rem;color:var(--gray)">Daily: <b style="color:${p.c}">PKR ${p.d}</b> | Weekly: <b style="color:${p.c}">PKR ${p.w}</b></div>
+            </div>
+          </div>
+          ${u.plan===p.id
+            ?`<span class="pill" style="background:${u.approved?'linear-gradient(135deg,var(--G1),var(--G2))':'linear-gradient(135deg,var(--Y1),var(--Y2))'};color:#fff">${u.approved?'✅ Active':'⏳ Pending'}</span>`
+            :!u.plan
+              ?`<button class="btn btn-sm" style="background:${p.c};color:#fff;flex-shrink:0;border-radius:50px;padding:.46rem 1.1rem;font-size:.79rem;font-weight:800;border:none;cursor:pointer" onclick="openPayM('${p.id}')">Select →</button>`
+              :`<span style="color:var(--gray);font-size:.75rem">Plan active</span>`}
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }
+  else if (dTab==='ref') {
+    const refs = u.refs||[];
+    const all = await getAllUsers();
+    el.innerHTML=`<div style="animation:pgIn .3s ease">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--GD);margin-bottom:.3rem">👥 Referral</h2>
+      <p style="color:var(--gray);font-size:.85rem;margin-bottom:1.2rem">Plan approve hone par PKR 50 bonus milega! Earning bhi foran shuru.</p>
+      <div class="card" style="background:linear-gradient(135deg,#0f0e2e,#1e1b4b);border:none;margin-bottom:1.1rem">
+        <div style="color:rgba(255,255,255,.6);font-size:.78rem;font-weight:700;margin-bottom:.4rem">🔗 Referral Code</div>
+        <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:#c4b5fd;letter-spacing:6px">${u.refCode||ME}</div>
+        <div style="color:rgba(255,255,255,.5);font-size:.72rem;margin-top:.3rem">Yeh code dosto ko bhejein</div>
+        <div style="display:flex;gap:.7rem;margin-top:1rem;flex-wrap:wrap">
+          <button class="btn btn-G btn-sm" onclick="navigator.clipboard.writeText('${u.refCode||ME}');toast('✅ Code copy!')">📋 Copy</button>
+          <button class="btn btn-ghost btn-sm" onclick="window.open('https://wa.me/?text='+encodeURIComponent('Sonet se daily kamao!\\nHar invite par PKR 50 bonus milta hai!\\nMera referral code: ${u.refCode||ME}'),'_blank')">📤 Share</button>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:1.1rem;background:linear-gradient(135deg,#f0fdf4,#ede9fe);border-color:#c4b5fd">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+          <div style="font-weight:800;color:var(--GD)">🎁 Total Invites</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--G2)">${refs.length}</div>
+        </div>
+        <div style="background:#fff;border-radius:12px;padding:.7rem 1rem;border:1.5px solid #c4b5fd">
+          <div style="font-size:.78rem;color:#3730a3;font-weight:800">💰 Total Referral Bonus Earned</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--G2)">PKR ${refs.length * 50}</div>
+          <div style="font-size:.72rem;color:var(--gray);margin-top:.2rem">(${refs.length} × PKR 50 = PKR ${refs.length * 50})</div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-weight:800;color:var(--GD);margin-bottom:.9rem">Referrals (${refs.length})</div>
+        ${!refs.length?
+          `<div style="text-align:center;padding:2rem;color:var(--gray)">
+            <div style="font-size:2.5rem;margin-bottom:.5rem">👥</div>
+            <div style="font-weight:700">Abhi koi invite nahi kiya</div>
+            <div style="font-size:.78rem;margin-top:.3rem">Apna code share karo — har invite = PKR 50!</div>
+          </div>`
+          :refs.map((r,idx)=>{
+            const rf=all[phoneKey(r)];
+            const hp=!!(rf?.plan&&rf?.approved);
+            const myRefs2 = rf ? (rf.refs||[]).map(r2=>all[phoneKey(r2)]).filter(Boolean) : [];
+            return`<div style="background:${hp?'#f0fdf4':'#fffbeb'};border-radius:14px;padding:.9rem;margin-bottom:.7rem;border:1.5px solid ${hp?'#c4b5fd':'#fde68a'}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;flex-wrap:wrap">
+                <div style="flex:1">
+                  <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem">
+                    <div style="width:30px;height:30px;background:${hp?'linear-gradient(135deg,var(--G1),var(--G2))':'#e5e7eb'};border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.72rem;color:${hp?'#fff':'#6b7280'};flex-shrink:0">${rf?.name?.[0]||'?'}</div>
+                    <div>
+                      <div style="font-weight:800;color:var(--GD);font-size:.88rem">${rf?.name||'Unknown'} <span style="color:var(--gray);font-weight:400;font-size:.72rem">(${r})</span></div>
+                      <div style="color:var(--gray);font-size:.71rem">${PLANS.find(p=>p.id===rf?.plan)?.lb||'No plan'}</div>
+                    </div>
+                  </div>
+                  <div style="background:linear-gradient(135deg,var(--G1),var(--G2));color:#fff;border-radius:8px;padding:.3rem .7rem;display:inline-block;font-size:.71rem;font-weight:800;margin-bottom:.3rem">+PKR 50 bonus (plan approve pe) ✅</div>
+                  ${myRefs2.length>0?`<div style="font-size:.71rem;color:#6d28d9;font-weight:700;margin-top:.3rem">└ Usne bhi ${myRefs2.length} invite kiye: ${myRefs2.map(x=>x.name).join(', ')}</div>`:''}
+                </div>
+                <span class="pill" style="background:${hp?'#ede9fe':'#fef3c7'};color:${hp?'#166534':'#92400e'};flex-shrink:0">${hp?'✅ Active':'⏳ Pending'}</span>
+              </div>
+            </div>`;}).join('')}
+      </div>
+    </div>`;
+  }
+  else if (dTab==='withdraw') {
+    el.innerHTML=`<div style="animation:pgIn .3s ease">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--GD);margin-bottom:.3rem">💸 Withdraw</h2>
+      <p style="color:var(--gray);font-size:.85rem;margin-bottom:1.2rem">Sirf Sunday. Min PKR 100.</p>
+      <div class="card" style="background:linear-gradient(135deg,var(--GX),#166534);border:none;text-align:center;margin-bottom:1.2rem;padding:1.8rem">
+        <div style="color:rgba(255,255,255,.65);font-size:.78rem;font-weight:700">Available Balance</div>
+        <div style="font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:#c4b5fd">PKR ${(u.bal||0).toLocaleString()}</div>
+      </div>
+      ${!sun?'<div class="al al-warn">⏳ Withdraw sirf Sunday!</div>':""}
+      ${sun&&!act?'<div class="al al-warn">⚠️ Account active nahi.</div>':""}
+      ${sun&&act?`<div class="card"><div style="display:flex;flex-direction:column;gap:1rem">
+        <div><label class="lbl">💰 Amount</label><input type="number" id="wAmt" placeholder="Min PKR 100"></div>
+        <div><label class="lbl">📱 Method</label><select id="wMth"><option value="easypaisa">💚 Easypaisa</option><option value="jazzcash">🔴 JazzCash</option></select></div>
+        <div><label class="lbl">📞 Number</label><input id="wAcc" placeholder="03xxxxxxxxx"></div>
+        <button class="btn btn-D btn-full" id="wBtn" onclick="doWithdraw()">💸 Withdraw Request</button>
+      </div></div>`:""}
+    </div>`;
+  }
+  else if (dTab==='chat') {
+    await markRead();
+    const msgs = (await getUser())?.msgs || [];
+    el.innerHTML=`<div style="animation:pgIn .3s ease">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--GD);margin-bottom:.3rem">💬 Admin Chat</h2>
+      <p style="color:var(--gray);font-size:.85rem;margin-bottom:1rem">📷 Screenshot ya image bhejein – admin ko seedha milta hai!</p>
+      <div class="cbox">
+        <div class="chead">
+          <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--G1),var(--G2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:1rem;flex-shrink:0">Sonet</div>
+          <div><div style="color:#fff;font-weight:800;font-size:.92rem">${C.adminName}</div><div style="color:#c4b5fd;font-size:.71rem">🟢 Sonet Admin</div></div>
+        </div>
+        <div class="cmsgs" id="uMsgs">
+          ${!msgs.length
+            ?`<div style="margin:auto;text-align:center;color:var(--gray);padding:2rem"><div style="font-size:3rem;margin-bottom:.6rem">💬</div><div style="font-weight:700">Admin se baat shuru karein</div><div style="font-size:.78rem;margin-top:.4rem">📷 Image bhi bhej sakte ho</div></div>`
+            :msgs.map(m=>bubHtml(m,m.from==='user')).join('')}
+        </div>
+        <div class="cfoot">
+          <label for="uImgInp" style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--P1),var(--P2));display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 4px 14px rgba(139,92,246,.5);font-size:1.15rem">
+            📷<input type="file" id="uImgInp" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" onchange="uSendImg(this)">
+          </label>
+          <input type="text" id="uTxtInp" placeholder="Message likhein..." style="flex:1;border-radius:50px;padding:.72rem 1.1rem;border:2px solid #ddd6fe" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();uSendTxt()}">
+          <button onclick="uSendTxt()" style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--G1),var(--G2));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;box-shadow:0 4px 14px rgba(99,102,241,.5)">➤</button>
+        </div>
+      </div>
+    </div>`;
+    setTimeout(()=>{const b=document.getElementById('uMsgs');if(b)b.scrollTop=b.scrollHeight;},60);
+
+  }
+  else if (dTab==='wheel') {
+    const eligible = u.plan === 'p5k' || (u.bal||0) >= 5000;
+    el.innerHTML=`<div style="animation:pgIn .3s ease">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--GD);margin-bottom:.3rem">🎡 Lucky Wheel</h2>
+      <p style="color:var(--gray);font-size:.85rem;margin-bottom:1.2rem">Admin allow kare to spin karein!</p>
+
+      ${!u.plan?'<div class="al al-warn">⚠️ Pehle plan lein.</div>':''}
+      ${u.plan && !eligible?'<div class="al al-info">ℹ️ PKR 5,000 plan lene par Lucky Wheel milti hai!</div>':''}
+      ${eligible && !u.wheelAllowed && !u.wheelUsed?'<div class="al al-info">⏳ Admin se Lucky Wheel request karein — approve hone par spin hoga!</div>':''}
+      ${u.wheelUsed?'<div class="al al-ok">✅ Aap spin kar chuke hain!</div>':''}
+
+      <div style="position:relative;margin:1.5rem auto 1rem">
+        <div class="wheel-wrap">
+          <div class="wheel-pointer">🔺</div>
+          <canvas id="userWheel" class="wheel-canvas" width="300" height="300"></canvas>
+          <button id="wheelSpinBtn" class="wheel-btn"
+            onclick="spinWheel()"
+            ${!u.wheelAllowed||u.wheelUsed?'disabled style="opacity:.5;cursor:not-allowed"':''}>
+            ${u.wheelUsed?'✅':'SPIN!'}
+          </button>
+        </div>
+      </div>
+
+      <div id="wheelResult" style="${u.wheelUsed?'':'display:none'};margin-top:1rem">
+        ${u.wheelUsed && u.wheelTarget!==undefined?
+          `<div style="text-align:center;padding:1.5rem;background:linear-gradient(135deg,#6366f1,#4338ca);border-radius:20px;color:#fff">
+            <div style="font-size:2.5rem">🎡</div>
+            <div style="font-size:1.1rem;font-weight:800;margin-top:.4rem">Aap spin kar chuke hain!</div>
+          </div>`:''}
+      </div>
+
+      <div class="card" style="margin-top:1.2rem;background:linear-gradient(135deg,#f5f3ff,#ede9fe)">
+        <div style="font-weight:800;color:var(--GD);margin-bottom:.8rem">🎁 Possible Prizes</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem">
+          ${WHEEL_PRIZES.map(p=>`<div style="background:${p.color};border-radius:10px;padding:.5rem;text-align:center;color:#fff;font-size:.72rem;font-weight:800">${p.label}</div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+    setTimeout(()=>initWheel('userWheel'), 50);
+  }
+  else if (dTab==='hist') {
+    const rs = [...(u.wReqs||[])].reverse();
+    el.innerHTML=`<div style="animation:pgIn .3s ease">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--GD);margin-bottom:1.2rem">📋 Withdraw History</h2>
+      ${!rs.length?`<div class="card" style="text-align:center;padding:2.5rem"><div style="font-size:2.5rem">📭</div><div style="color:var(--gray);margin-top:.8rem">Koi withdraw nahi kiya</div></div>`
+        :rs.map(r=>`<div class="card" style="margin-bottom:.9rem"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem">
+          <div><div style="font-weight:900;color:var(--GD);font-size:1.1rem">PKR ${r.amt?.toLocaleString()}</div>
+          <div style="color:var(--gray);font-size:.76rem;margin-top:3px">${r.mth==='easypaisa'?'💚':'🔴'} ${r.acc}</div>
+          <div style="color:var(--gray);font-size:.72rem;margin-top:2px">${r.date}</div></div>
+          <span class="pill" style="background:${r.st==='paid'?'#ede9fe':r.st==='rej'?'#fee2e2':'#fef3c7'};color:${r.st==='paid'?'#166534':r.st==='rej'?'#b91c1c':'#92400e'}">${r.st==='paid'?'✅ Paid':r.st==='rej'?'❌ Rejected':'⏳ Pending'}</span>
+        </div></div>`).join('')}
+    </div>`;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   BUBBLE RENDERER
+═══════════════════════════════════════════════ */
+function bubHtml(m, isMe) {
+  const ini = (ME_DATA?.name?.[0]||'U').toUpperCase();
+  const av = (i,dark) => `<div style="width:30px;height:30px;background:${dark?'linear-gradient(135deg,var(--GX),#166534)':'linear-gradient(135deg,var(--G1),var(--G2))'};border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.64rem;font-weight:900;color:#fff;flex-shrink:0">${i}</div>`;
+  const body = m.type==='img'
+    ? `<img src="${m.txt}" onclick="viewImg('${m.txt}')" style="max-width:220px;width:100%;border-radius:10px;cursor:pointer;display:block">`
+    : `<div style="line-height:1.55">${m.txt}</div>`;
+  const lbl = !isMe&&m.type!=='img' ? `<div style="font-size:.67rem;font-weight:800;color:#4f46e5;margin-bottom:.25rem">Admin</div>` : '';
+  return `<div style="display:flex;justify-content:${isMe?'flex-end':'flex-start'};align-items:flex-end;gap:.42rem">
+    ${!isMe?av('Sonet',false):''}
+    <div class="bub ${isMe?'bme':'bthem'}" style="padding:${m.type==='img'?'.38rem':'.7rem 1rem'}">${lbl}${body}<div class="btime">${m.time}</div></div>
+    ${isMe?av(ini,true):''}</div>`;
+}
+
+/* ═══════════════════════════════════════════════
+   USER CHAT: SEND
+═══════════════════════════════════════════════ */
+async function uSendTxt() {
+  const inp = document.getElementById('uTxtInp');
+  const txt = inp?.value?.trim(); if (!txt) return;
+  inp.value = '';
+  const m = mkMsg('user', txt, 'txt');
+  await appendUM(m); toast('✅ Bheja!');
+}
+
+async function uSendImg(inputEl) {
+  const file = inputEl.files[0]; if (!file) return;
+  if (file.size > 900*1024) { toast('⚠️ Max 900KB image','warn'); inputEl.value=''; return; }
+  const rd = new FileReader();
+  rd.onload = async (ev) => {
+    const m = mkMsg('user', ev.target.result, 'img');
+    await appendUM(m); toast('📷 Screenshot bhej di!');
+  };
+  rd.readAsDataURL(file);
+  inputEl.value = '';
+}
+
+async function appendUM(m) {
+  const u = await getUser();
+  const updMsgs = [...(u.msgs||[]), m];
+  u.msgs = updMsgs;
+  await saveUser(u);
+  // Admin inbox
+  // Message already saved in user.msgs above
+  // Live UI update
+  const body = document.getElementById('uMsgs');
+  if (body) {
+    const empty = body.querySelector('[data-empty]');
+    if (empty) empty.remove();
+    body.insertAdjacentHTML('beforeend', bubHtml(m, true));
+    body.scrollTop = body.scrollHeight;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   ADS
+═══════════════════════════════════════════════ */
+async function openAd(id) {
+  const u = await getUser();
+  const act = await isActive(u);
+  if (!act) return toast('⚠️ Earning active nahi.','warn');
+  if (isWeekend()) return toast('📅 Weekend ko ads nahi!','warn');
+  const at = u.lastAd===todayS()?(u.adsToday||0):0;
+  if (at>=5) return toast('✅ Aaj ke 5 ads complete!','warn');
+  const a = ADS.find(x=>x.id===id);
+  document.getElementById('adE').textContent=a.e;
+  document.getElementById('adBr').textContent=a.br;
+  document.getElementById('adTi').textContent=a.ti;
+  document.getElementById('adDe').textContent=a.de;
+  document.getElementById('adCard').style.background=a.c;
+  document.getElementById('adTs').style.display='';
+  document.getElementById('adBtn').style.display='none';
+  document.getElementById('adBar').style.width='0%';
+  document.getElementById('adOvl').classList.add('on');
+  adSec=15; clearInterval(adTmr);
+  adTmr=setInterval(()=>{
+    adSec--;
+    document.getElementById('adBar').style.width=((15-adSec)/15)*100+'%';
+    document.getElementById('adCd').textContent=`⏳ ${adSec} second...`;
+    if(adSec<=0){
+      clearInterval(adTmr);
+      document.getElementById('adTs').style.display='none';
+      const pl=PLANS.find(p=>p.id===ME_DATA?.plan);const rw=pl?Math.round(pl.d*.12):5;
+      document.getElementById('adBtn').textContent=`🎁 PKR ${rw} Claim!`;
+      document.getElementById('adBtn').style.display='';
+    }
+  },1000);
+}
+
+async function claimAd() {
+  clearInterval(adTmr);
+  document.getElementById('adOvl').classList.remove('on');
+  const u = await getUser();
+  const pl = PLANS.find(p=>p.id===u.plan); const rw = pl?Math.round(pl.d*.12):5;
+  const at = u.lastAd===todayS()?(u.adsToday||0):0;
+  u.bal=(u.bal||0)+rw; u.earned=(u.earned||0)+rw;
+  u.adsToday=at+1; u.lastAd=todayS();
+  await saveUser(u);
+  toast(`🎁 +PKR ${rw} reward! 🎉`); renderDash();
+}
+
+/* ═══════════════════════════════════════════════
+   WITHDRAW
+═══════════════════════════════════════════════ */
+async function doWithdraw() {
+  const amt = parseInt(document.getElementById('wAmt')?.value||0);
+  const mth = document.getElementById('wMth')?.value;
+  const acc = document.getElementById('wAcc')?.value?.trim();
+  const u = await getUser();
+  if (!amt||amt<100) return toast('⚠️ Min PKR 100','err');
+  if (amt>(u.bal||0)) return toast('❌ Balance kam hai','err');
+  if (!acc) return toast('⚠️ Account number daalein','err');
+  setLoading('wBtn', true);
+  const r = {id:uid(), amt, mth, acc, st:'pending', date:new Date().toLocaleString(), user:ME, uName:u.name};
+  await DB.pushWithdrawReq(r);
+  window.open(`https://wa.me/${C.wa}?text=`+encodeURIComponent(`💸 Withdraw\n👤 ${u.name} (${ME})\n💰 PKR ${amt}\n💳 ${mth}: ${acc}`));
+  u.bal=(u.bal||0)-amt; u.wReqs=[...(u.wReqs||[]),r];
+  await saveUser(u);
+  setLoading('wBtn', false, '💸 Withdraw Request');
+  toast('✅ Withdraw request bhej di!'); renderDash();
+}
+
+/* ═══════════════════════════════════════════════
+   PAY MODAL
+═══════════════════════════════════════════════ */
+function openPayM(pid) {
+  pmId=pid; pmSS=null;
+  const p=PLANS.find(x=>x.id===pid);
+  document.getElementById('pmLbl').textContent=`${p.lb} – Easypaisa se payment`;
+  document.getElementById('pmAmt').textContent=`PKR ${p.amt.toLocaleString()} Bhejein`;
+  document.getElementById('pmDrop').style.display='';
+  document.getElementById('pmPrev').style.display='none';
+  document.getElementById('payOvl').classList.add('on');
+}
+function closePayM(){document.getElementById('payOvl').classList.remove('on');}
+function pmPick(inp){
+  const f=inp.files[0];if(!f)return;
+  if(f.size>900*1024){toast('⚠️ 900KB se choti image','warn');inp.value='';return;}
+  const rd=new FileReader();
+  rd.onload=e=>{pmSS=e.target.result;document.getElementById('pmImg').src=pmSS;document.getElementById('pmDrop').style.display='none';document.getElementById('pmPrev').style.display='';};
+  rd.readAsDataURL(f);inp.value='';
+}
+function pmClear(){pmSS=null;document.getElementById('pmDrop').style.display='';document.getElementById('pmPrev').style.display='none';}
+
+async function submitPlan() {
+  const u = await getUser(); const p=PLANS.find(x=>x.id===pmId); if(!p)return;
+  setLoading('paySubmitBtn', true);
+  const notif={id:uid(),user:ME,uName:u.name,plan:p.lb,planId:p.id,amt:p.amt,ss:pmSS||null,date:new Date().toLocaleString(),st:'pending'};
+  await DB.pushPlanReq(notif);
+  const sys=mkMsg('admin',`✅ Aapki PKR ${p.amt} plan request admin ko mil gayi! 1–2 ghante mein approve ho jaegi.`,'txt');
+  sys.read=true; u.plan=pmId; u.approved=false; u.msgs=[...(u.msgs||[]),sys];
+  await saveUser(u);
+  setLoading('paySubmitBtn', false, '✅ Request Bhejein');
+  closePayM(); toast('✅ Plan request bhej di!'); renderDash();
+}
+
+/* ═══════════════════════════════════════════════
+   ADMIN
+═══════════════════════════════════════════════ */
+function doAdminLogin() {
+  if(document.getElementById('apass').value===C.adminPass){
+    toast('✅ Admin login!'); aTab='preqs'; aChatPh=null; startAdminPolling(); go('pg-admin'); renderAdmin();
+  } else toast('❌ Galat password','err');
+}
+
+async function renderAdmin() {
+  const nArr = await DB.getPlanReqs();
+  const wArr = await DB.getWithdrawReqs();
+  const pn = nArr.filter(n=>n.st==='pending').length;
+  const pw = wArr.filter(r=>r.st==='pending').length;
+  const pp = document.getElementById('apend');
+  if(pn+pw>0){pp.style.display='';pp.textContent=`🔔 ${pn+pw} pending`;}else pp.style.display='none';
+  const T=[
+    {id:'preqs',lb:`🔔 Plans${pn>0?' ('+pn+')':''}`},
+    {id:'wreqs',lb:`💸 Withdrawals${pw>0?' ('+pw+')':''}`},
+    {id:'users',lb:'👥 Users'},
+    {id:'wheel',lb:'🎡 Wheel'},
+    {id:'chat', lb:'💬 Chat'},
+    {id:'stats',lb:'📊 Stats'},
+  ];
+  document.getElementById('atabs').innerHTML=T.map(t=>`<button class="tab${aTab===t.id?' on':''}" onclick="swAT('${t.id}')">${t.lb}</button>`).join('');
+  await renderAT(nArr, wArr);
+}
+
+function swAT(id){aTab=id;if(id!=='chat')aChatPh=null;renderAdmin();}
+
+async function renderAT(nArr, wArr) {
+  const el = document.getElementById('acontent');
+  el.innerHTML = `<div style="text-align:center;padding:3rem"><div class="spinner" style="margin:0 auto"></div></div>`;
+
+  const all = await getAllUsers();
+  const allU = Object.entries(all);
+
+  if (aTab==='preqs') {
+    el.innerHTML=`<div style="animation:pgIn .3s ease">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--GD);margin-bottom:1.2rem">🔔 Plan Requests</h2>
+      ${!nArr.length?'<div class="card" style="text-align:center;padding:2.5rem;color:var(--gray)">Koi request nahi</div>'
+        :[...nArr].reverse().map(n=>`<div class="card" style="margin-bottom:1rem;border:${n.st==='pending'?'2.5px solid #f59e0b':'1.5px solid #e5f7ed'}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem">
+            <div style="flex:1">
+              <div style="font-weight:900;color:var(--GD)">${n.uName} <span style="color:var(--gray);font-weight:400;font-size:.78rem">(${n.user})</span></div>
+              <div style="color:#4f46e5;font-size:.88rem;margin-top:3px">Plan: <b>${n.plan}</b> — PKR ${n.amt?.toLocaleString()}</div>
+              <div style="color:var(--gray);font-size:.74rem;margin-top:3px">📅 ${n.date}</div>
+              ${n.ss?`<div style="margin-top:.9rem"><div style="font-size:.75rem;color:var(--gray);margin-bottom:.3rem;font-weight:700">📸 Screenshot:</div><img src="${n.ss}" onclick="viewImg('${n.ss}')" style="width:100%;max-width:270px;border-radius:12px;cursor:pointer;border:2.5px solid var(--G1)"></div>`:'<div class="al al-warn" style="margin-top:.8rem;font-size:.79rem">⚠️ Screenshot nahi bheja.</div>'}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-end">
+              <span class="pill" style="background:${n.st==='approved'?'#ede9fe':n.st==='rejected'?'#fee2e2':'#fef3c7'};color:${n.st==='approved'?'#166534':n.st==='rejected'?'#b91c1c':'#92400e'}">${n.st==='approved'?'✅ Approved':n.st==='rejected'?'❌ Rejected':'⏳ Pending'}</span>
+              ${n.st==='pending'?`<div style="display:flex;gap:.5rem"><button class="btn btn-G btn-sm" onclick="aApprove('${n.user}','${n.id}')">✅ Approve</button><button class="btn btn-R btn-sm" onclick="aReject('${n.user}','${n.id}')">❌ Reject</button></div>`:''}
+            </div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  }
+  else if (aTab==='wreqs') {
+    el.innerHTML=`<div style="animation:pgIn .3s ease">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--GD);margin-bottom:1.2rem">💸 Withdraw Requests</h2>
+      ${!wArr.length?'<div class="card" style="text-align:center;padding:2.5rem;color:var(--gray)">Koi request nahi</div>'
+        :[...wArr].reverse().map(r=>`<div class="card" style="margin-bottom:1rem;border:${r.st==='pending'?'2.5px solid #f59e0b':'1.5px solid #e5f7ed'}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem">
+            <div>
+              <div style="font-weight:900;color:var(--GD);font-size:1.1rem">PKR ${r.amt?.toLocaleString()}</div>
+              <div style="color:var(--gray);font-size:.8rem;margin-top:3px">👤 ${r.uName} (${r.user})</div>
+              <div style="color:var(--gray);font-size:.77rem">${r.mth==='easypaisa'?'💚':'🔴'} ${r.mth} — ${r.acc}</div>
+              <div style="color:var(--gray);font-size:.73rem;margin-top:2px">📅 ${r.date}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-end">
+              <span class="pill" style="background:${r.st==='paid'?'#ede9fe':r.st==='rej'?'#fee2e2':'#fef3c7'};color:${r.st==='paid'?'#166534':r.st==='rej'?'#b91c1c':'#92400e'}">${r.st==='paid'?'✅ Paid':r.st==='rej'?'❌ Rejected':'⏳ Pending'}</span>
+              ${r.st==='pending'?`<div style="display:flex;gap:.5rem"><button class="btn btn-G btn-sm" onclick="aPaid('${r.id}','${r.user}')">✅ Paid</button><button class="btn btn-R btn-sm" onclick="aWRej('${r.id}','${r.user}')">❌ Reject</button></div>`:''}
+            </div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  }
+  else if (aTab==='users') {
+    el.innerHTML=`<div style="animation:pgIn .3s ease">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--GD);margin-bottom:1.2rem">👥 Users (${allU.length})</h2>
+      ${allU.map(([k,u])=>{
+        const ac=!!(u.plan&&u.approved);
+        // Referral chain: who referred this user
+        const refByUser = u.refBy ? all[phoneKey(u.refBy)] : null;
+        // Who this user referred
+        const myRefs = (u.refs||[]).map(r=>all[phoneKey(r)]).filter(Boolean);
+        return`<div class="card" style="margin-bottom:.9rem;border:${ac?'2.5px solid var(--G1)':'1.5px solid #e5f7ed'};background:${ac?'#f0fdf4':'#fff'}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.8rem">
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem">
+                <div style="width:38px;height:38px;background:${ac?'linear-gradient(135deg,var(--G1),var(--G2))':'linear-gradient(135deg,#9ca3af,#6b7280)'};border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:.88rem;flex-shrink:0">${u.name?.[0]||'U'}</div>
+                <div>
+                  <div style="font-weight:900;color:var(--GD);font-size:.95rem">${u.name}</div>
+                  <div style="color:var(--gray);font-size:.72rem">📱 ${u.phone}</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem">
+                <span style="background:#f5f3ff;color:#3730a3;border-radius:50px;padding:.18rem .7rem;font-size:.71rem;font-weight:700;border:1px solid #c4b5fd">💎 ${PLANS.find(p=>p.id===u.plan)?.lb||'No Plan'}</span>
+                <span style="background:#eff6ff;color:#1d4ed8;border-radius:50px;padding:.18rem .7rem;font-size:.71rem;font-weight:700;border:1px solid #bfdbfe">💰 PKR ${(u.bal||0).toLocaleString()}</span>
+                <span style="background:#fef3c7;color:#92400e;border-radius:50px;padding:.18rem .7rem;font-size:.71rem;font-weight:700;border:1px solid #fde68a">👥 ${(u.refs||[]).length} invites</span>
+              </div>
+              ${refByUser?`<div style="background:#f5f3ff;border-radius:10px;padding:.45rem .8rem;font-size:.75rem;color:#6d28d9;border:1px solid #ddd6fe;margin-bottom:.4rem">
+                🔗 Referred by: <b>${refByUser.name}</b> (${u.refBy})
+              </div>`:'<div style="background:#f9fafb;border-radius:10px;padding:.45rem .8rem;font-size:.75rem;color:var(--gray);border:1px solid #e5e7eb;margin-bottom:.4rem">🔗 Direct join (no referral)</div>'}
+              ${myRefs.length>0?`<div style="background:#f5f3ff;border-radius:10px;padding:.5rem .8rem;border:1px solid #c4b5fd">
+                <div style="font-size:.73rem;font-weight:800;color:#3730a3;margin-bottom:.35rem">👇 Usne invite kiye (${myRefs.length}):</div>
+                <div style="display:flex;flex-direction:column;gap:.25rem">
+                  ${myRefs.map(r=>`<div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:8px;padding:.3rem .6rem;border:1px solid #ede9fe">
+                    <div style="display:flex;align-items:center;gap:.4rem">
+                      <div style="width:22px;height:22px;background:${r.approved?'linear-gradient(135deg,var(--G1),var(--G2))':'#9ca3af'};border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.6rem;font-weight:900">${r.name?.[0]||'U'}</div>
+                      <span style="font-size:.75rem;font-weight:700;color:var(--GD)">${r.name}</span>
+                      <span style="font-size:.68rem;color:var(--gray)">${r.phone}</span>
+                    </div>
+                    <span style="font-size:.67rem;font-weight:800;color:${r.approved?'#166534':'#92400e'}">${r.approved?'✅':'⏳'}</span>
+                  </div>`).join('')}
+                </div>
+              </div>`:''}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.4rem;align-items:flex-end">
+              <span class="pill" style="background:${ac?'linear-gradient(135deg,var(--G1),var(--G2))':'linear-gradient(135deg,var(--Y1),var(--Y2))'};color:#fff">${ac?'✅ Active':'⏳ Pending'}</span>
+              ${u.plan&&!u.approved?`<button class="btn btn-G btn-sm" onclick="aApprove('${u.phone}',null)">✅ Approve</button>`:''}
+              <button class="btn btn-P btn-sm" onclick="aChatWith('${u.phone}')">💬 Chat</button>
+            </div>
+          </div>
+        </div>`;}).join('')}
+    </div>`;
+  }
+  else if (aTab==='chat') {
+    el.innerHTML=`<div style="animation:pgIn .3s ease;display:flex;gap:1rem;align-items:flex-start">
+      <div style="width:165px;flex-shrink:0;display:flex;flex-direction:column;gap:.5rem;max-height:520px;overflow-y:auto">
+        ${allU.map(([k,u])=>{const unr=(u.msgs||[]).filter(m=>m.from==='user'&&!m.read).length;return`<div class="card hl" style="padding:.85rem;border:${aChatPh===u.phone?'2.5px solid var(--G1)':'1.5px solid #e5f7ed'};background:${aChatPh===u.phone?'#f0fdf4':'#fff'}" onclick="aChatWith('${u.phone}')">
+          <div style="font-weight:800;color:var(--GD);font-size:.82rem">${u.name}</div>
+          <div style="color:var(--gray);font-size:.7rem;margin-top:2px">${u.phone}</div>
+          ${unr>0?`<span class="pill" style="background:linear-gradient(135deg,var(--R1),var(--R2));color:#fff;margin-top:4px;font-size:.67rem">${unr} new</span>`:''}
+        </div>`;}).join('')}
+      </div>
+      <div style="flex:1;min-width:0">
+        ${!aChatPh?`<div class="card" style="display:flex;align-items:center;justify-content:center;height:480px;color:var(--gray);flex-direction:column;gap:.6rem"><div style="font-size:3rem">💬</div><div style="font-weight:700">User select karein</div></div>`
+          :adminChatWin(aChatPh, all)}
+      </div>
+    </div>`;
+    if(aChatPh)setTimeout(()=>{const b=document.getElementById('aCB');if(b)b.scrollTop=b.scrollHeight;},60);
+
+  }
+  else if (aTab==='wheel') {
+    el.innerHTML=`<div style="animation:pgIn .3s ease">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--GD);margin-bottom:1.2rem">🎡 Lucky Wheel Control</h2>
+      <div class="al al-info" style="font-size:.82rem;line-height:1.9">
+        <b>📋 How to use:</b><br>
+        1️⃣ User ka naam dhundho<br>
+        2️⃣ Prize select karo (jo aap chahte ho mile)<br>
+        3️⃣ Allow dabao — user ko notification jayegi<br>
+        4️⃣ User spin karega — wahi prize milega jo aapne select kiya!
+      </div>
+      ${allU.map(([k,u])=>{
+        const eligible = u.plan==='p5k';
+        return`<div class="card" style="margin-bottom:.9rem;border:${u.wheelAllowed&&!u.wheelUsed?'2.5px solid #6366f1':'1.5px solid #ede9fe'};background:${u.wheelAllowed&&!u.wheelUsed?'#f5f3ff':'#fff'}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.8rem">
+            <div>
+              <div style="font-weight:900;color:var(--GD)">${u.name}</div>
+              <div style="color:var(--gray);font-size:.75rem">📱 ${u.phone} | ${PLANS.find(p=>p.id===u.plan)?.lb||'No plan'}</div>
+              <div style="margin-top:.4rem">
+                ${u.wheelUsed?'<span class="pill" style="background:#ede9fe;color:#4338ca">✅ Spin ho chuka</span>':
+                  u.wheelAllowed?'<span class="pill" style="background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff">🎡 Spin pending</span>':
+                  '<span class="pill" style="background:#f3f4f6;color:#6b7280">⏸️ Not allowed</span>'}
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-end">
+              ${!u.wheelUsed?`
+              <select id="wheelTarget_${u.phone}" style="border:2px solid #ddd6fe;border-radius:10px;padding:.4rem .6rem;font-size:.75rem;font-family:'Nunito',sans-serif;color:#1e1b4b;background:#fff">
+                ${WHEEL_PRIZES.map((p,i)=>`<option value="${i}" ${u.wheelTarget===i?'selected':''}>${p.label}</option>`).join('')}
+              </select>
+              <div style="display:flex;gap:.4rem">
+                <button class="btn btn-G btn-sm" onclick="adminAllowWheel('${u.phone}')">🎡 Allow</button>
+                ${u.wheelAllowed?`<button class="btn btn-R btn-sm" onclick="adminRevokeWheel('${u.phone}')">✕</button>`:''}
+              </div>`:'<span style="color:var(--gray);font-size:.75rem">Done ✅</span>'}
+            </div>
+          </div>
+        </div>`;}).join('')}
+    </div>`;
+  }
+  else if (aTab==='stats') {
+    const actU=allU.filter(([k,u])=>!!(u.approved&&u.plan));
+    const tBal=allU.reduce((s,[k,u])=>s+(u.bal||0),0);
+    const tPaid=wArr.filter(r=>r.st==='paid').reduce((s,r)=>s+(r.amt||0),0);
+    el.innerHTML=`<div style="animation:pgIn .3s ease">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--GD);margin-bottom:1.2rem">📊 Stats</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem">
+        ${[['👥','Total Users',allU.length,'linear-gradient(135deg,var(--B1),var(--B2))'],
+           ['✅','Active',actU.length,'linear-gradient(135deg,var(--G1),var(--G2))'],
+           ['💎','Plan Pending',nArr.filter(n=>n.st==='pending').length,'linear-gradient(135deg,var(--Y1),var(--Y2))'],
+           ['💸','Withdraw Pending',wArr.filter(r=>r.st==='pending').length,'linear-gradient(135deg,var(--R1),var(--R2))'],
+           ['💰','Total Balances','PKR '+tBal.toLocaleString(),'linear-gradient(135deg,var(--P1),var(--P2))'],
+           ['📈','Total Paid','PKR '+tPaid.toLocaleString(),'linear-gradient(135deg,#0284c7,#0369a1)']].map(([ic,l,v,g])=>
+          `<div class="card" style="background:${g};border:none"><div style="font-size:2rem;margin-bottom:.3rem">${ic}</div><div style="color:rgba(255,255,255,.75);font-size:.78rem;font-weight:700">${l}</div><div style="font-weight:900;color:#fff;font-size:1.3rem;margin-top:.2rem">${v}</div></div>`).join('')}
+      </div>
+    </div>`;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   ADMIN CHAT WINDOW
+═══════════════════════════════════════════════ */
+function adminChatWin(ph, all) {
+  const k = phoneKey(ph);
+  const u = all[k]; const msgs = u?.msgs||[];
+  // Mark read
+  if(msgs.some(m=>m.from==='user'&&!m.read)){
+    u.msgs=msgs.map(m=>m.from==='user'?{...m,read:true}:m);
+    all[k]=u; DB.saveUser(u.phone, u);
+  }
+  return`<div class="cbox" style="height:520px">
+    <div class="chead">
+      <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--G1),var(--G2));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:.88rem;flex-shrink:0">${u?.name?.[0]||'U'}</div>
+      <div><div style="color:#fff;font-weight:800;font-size:.9rem">${u?.name}</div><div style="color:rgba(255,255,255,.5);font-size:.7rem">${ph}</div></div>
+    </div>
+    <div class="cmsgs" id="aCB">
+      ${!msgs.length?'<div style="margin:auto;text-align:center;color:var(--gray)">Koi message nahi</div>'
+        :msgs.map(m=>aBubHtml(m,m.from==='admin')).join('')}
+    </div>
+    <div class="cfoot">
+      <label for="aImgInp" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--P1),var(--P2));display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:1.05rem">
+        📷<input type="file" id="aImgInp" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" onchange="aSendImg(this,'${ph}')">
+      </label>
+      <input type="text" id="aTxtInp" placeholder="Reply..." style="flex:1;border-radius:50px;padding:.68rem 1rem;border:2px solid #ddd6fe" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();aSendTxt('${ph}')}">
+      <button onclick="aSendTxt('${ph}')" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--G1),var(--G2));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">➤</button>
+    </div>
+  </div>`;
+}
+function aBubHtml(m,isA){
+  const body=m.type==='img'?`<img src="${m.txt}" onclick="viewImg('${m.txt}')" style="max-width:200px;width:100%;border-radius:10px;cursor:pointer;display:block">`:`<div>${m.txt}</div>`;
+  return`<div style="display:flex;justify-content:${isA?'flex-end':'flex-start'}"><div class="bub ${isA?'bme':'bthem'}" style="padding:${m.type==='img'?'.38rem':'.7rem 1rem'}">${body}<div class="btime">${m.time}</div></div></div>`;
+}
+function aChatWith(ph){aChatPh=ph;aTab='chat';renderAdmin();}
+async function aSendTxt(ph){
+  const inp=document.getElementById('aTxtInp');const txt=inp?.value?.trim();if(!txt)return;inp.value='';
+  await addAMsg(ph,mkMsg('admin',txt,'txt'));toast('✅ Reply bheja!');
+}
+async function aSendImg(inp,ph){
+  const f=inp.files[0];if(!f)return;
+  if(f.size>900*1024){toast('⚠️ Max 900KB','warn');inp.value='';return;}
+  const rd=new FileReader();
+  rd.onload=async ev=>{await addAMsg(ph,mkMsg('admin',ev.target.result,'img'));toast('📷 Bheja!');};
+  rd.readAsDataURL(f);inp.value='';
+}
+async function addAMsg(ph,m){
+  const u=await DB.getUser(ph);if(!u)return;
+  u.msgs=[...(u.msgs||[]),m];
+  await DB.saveUser(ph,u);
+  const b=document.getElementById('aCB');
+  if(b){b.insertAdjacentHTML('beforeend',aBubHtml(m,m.from==='admin'));b.scrollTop=b.scrollHeight;}
+}
+
+/* ═══════════════════════════════════════════════
+   ADMIN ACTIONS
+═══════════════════════════════════════════════ */
+async function aApprove(ph, nid) {
+  const u = await DB.getUser(ph); if(!u) return;
+  u.approved = true;
+  // Foran daily credit
+  const pl = PLANS.find(x=>x.id===u.plan);
+  if(pl && !isWeekend() && u.lastCredit!==todayS()) {
+    u.bal=(u.bal||0)+pl.d;
+    u.earned=(u.earned||0)+pl.d;
+    u.lastCredit=todayS();
+  }
+  u.msgs=[...(u.msgs||[]),mkMsg('admin','✅ Mubarak ho! Plan approve ho gaya — ab daily earning shuru! 🎉')];
+  await DB.saveUser(ph, u);
+
+  // ── Referrer ko PKR 50 bonus do ab
+  if (u.refBy) {
+    const refUser = await DB.getUser(u.refBy);
+    if (refUser) {
+      const bonusMsg = mkMsg('admin', `🎉 +PKR 50 referral bonus! ${u.name} ka plan approve ho gaya!`, 'txt');
+      bonusMsg.read = false;
+      await DB.saveUser(u.refBy, {
+        ...refUser,
+        bal: (refUser.bal||0) + 50,
+        earned: (refUser.earned||0) + 50,
+        msgs: [...(refUser.msgs||[]), bonusMsg],
+      });
+    }
+  }
+
+  // Update plan request
+  const reqs = await DB.getPlanReqs();
+  const req = reqs.find(r=>r.user===ph && r.st==='pending');
+  if(req) await DB.updatePlanReq(req.id, {st:'approved'});
+  toast(`✅ ${u.name} approve! Referrer ko bhi PKR 50 bonus mil gaya!`); renderAdmin();
+}
+async function aReject(ph, nid) {
+  const u = await DB.getUser(ph); if(!u) return;
+  u.plan=null; u.approved=false;
+  u.msgs=[...(u.msgs||[]),mkMsg('admin','❌ Plan reject. Payment confirm nahi hui. Dobara try karein.')];
+  await DB.saveUser(ph, u);
+  const reqs = await DB.getPlanReqs();
+  const req = reqs.find(r=>r.user===ph && r.st==='pending');
+  if(req) await DB.updatePlanReq(req.id, {st:'rejected'});
+  toast('Reject kar diya','warn'); renderAdmin();
+}
+async function aPaid(rid, uph) {
+  await DB.updateWithdrawReq(rid, {st:'paid'});
+  const u = await DB.getUser(uph); if(!u) return;
+  u.wReqs=(u.wReqs||[]).map(r=>r.id===rid?{...r,st:'paid'}:r);
+  u.msgs=[...(u.msgs||[]),mkMsg('admin','✅ Aapka withdraw paid ho gaya! 💚')];
+  await DB.saveUser(uph, u);
+  toast('✅ Paid!'); renderAdmin();
+}
+async function aWRej(rid, uph) {
+  const wreqs = await DB.getWithdrawReqs();
+  const wreq = wreqs.find(r=>r.id===rid);
+  const amt = wreq?.amt || 0;
+  await DB.updateWithdrawReq(rid, {st:'rej'});
+  const u = await DB.getUser(uph); if(!u) return;
+  u.wReqs=(u.wReqs||[]).map(r=>r.id===rid?{...r,st:'rej'}:r);
+  u.bal=(u.bal||0)+amt;
+  u.msgs=[...(u.msgs||[]),mkMsg('admin',`❌ Withdraw reject. PKR ${amt} wapas balance mein.`)];
+  await DB.saveUser(uph, u);
+  toast('Reject — balance refund','warn'); renderAdmin();
+}
+
+/* ═══════════════════════════════════════════════
+   APP START
+═══════════════════════════════════════════════ */
+async function startApp() {
+  renderHP();
+  showRS(1);
+  // Update home stats from local
+  const allU2 = await getAllUsers();
+  const cnt = Object.keys(allU2).length;
+  const statEl = document.getElementById('stat-users');
+  if(statEl && cnt > 0) statEl.textContent = cnt+'+';
+  // Auto login
+  const savedMe = LS.g('sg_me', null);
+  if (savedMe) {
+    const u = await DB.getUser(savedMe);
+    if (u) { ME=savedMe; ME_DATA=u; lastSnapshot=null; startPolling(); openDash(); return; }
+  }
+  document.getElementById('loadScreen').classList.add('hide');
+}
+
+/* ═══════════════════════════════════════════════
+   ON PAGE LOAD
+═══════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════
+   AUTO-REFRESH SYSTEM
+   Har 3 second mein check karta hai:
+   - Admin ne approve kiya?
+   - Naya message aaya?
+   - Balance update hua?
+   Jaise hi kuch change ho — foran screen update!
+═══════════════════════════════════════════════ */
+let pollInterval = null;
+let lastSnapshot = null;
+
+function startPolling() {
+  if (pollInterval) clearInterval(pollInterval);
+  pollInterval = setInterval(async () => {
+    if (!ME) return;
+    try {
+      const fresh = await DB.getUser(ME);
+      if (!fresh) return;
+      const snap = JSON.stringify({
+        approved: fresh.approved,
+        plan: fresh.plan,
+        bal: fresh.bal,
+        msgs: (fresh.msgs||[]).length,
+        wReqs: (fresh.wReqs||[]).map(r=>r.st).join(','),
+      });
+      if (snap === lastSnapshot) return;
+      const prev = ME_DATA ? {...ME_DATA} : {};
+      lastSnapshot = snap;
+      ME_DATA = fresh;
+
+      // Plan approve notification
+      if (!prev.approved && fresh.approved) {
+        showNotif('✅ Mubarak ho! Plan approve ho gaya! Earning shuru! 🎉', 'ok');
+        await checkDailyCredit();
+        if (typeof renderDash === 'function') renderDash();
+        return;
+      }
+      // New admin message
+      const prevMsgs = (prev.msgs||[]).length;
+      const newMsgs  = (fresh.msgs||[]).length;
+      if (newMsgs > prevMsgs) {
+        const latest = (fresh.msgs||[]).slice(-1)[0];
+        if (latest?.from === 'admin')
+          showNotif('💬 Admin: ' + (latest.txt?.slice(0,60)||'📷 Image'), 'info');
+        if (typeof renderDash === 'function') renderDash();
+        return;
+      }
+      // Balance change
+      if ((fresh.bal||0) !== (prev.bal||0)) {
+        const diff = (fresh.bal||0) - (prev.bal||0);
+        if (diff > 0) showNotif(`💰 +PKR ${diff} balance mein add hua!`, 'ok');
+        if (typeof renderDash === 'function') renderDash();
+        return;
+      }
+      // Withdraw status
+      const prevW = (prev.wReqs||[]).map(r=>r.st).join(',');
+      const newW  = (fresh.wReqs||[]).map(r=>r.st).join(',');
+      if (prevW !== newW) {
+        const paid = (fresh.wReqs||[]).find((r,i)=>r.st==='paid'&&(prev.wReqs||[])[i]?.st!=='paid');
+        const rej  = (fresh.wReqs||[]).find((r,i)=>r.st==='rej'&&(prev.wReqs||[])[i]?.st!=='rej');
+        if (paid) showNotif(`✅ PKR ${paid.amt} withdraw paid! 💚`, 'ok');
+        if (rej)  showNotif('❌ Withdraw reject. Balance wapas.', 'warn');
+        if (typeof renderDash === 'function') renderDash();
+        return;
+      }
+      // Any other change - refresh silently
+      if (typeof renderDash === 'function') renderDash();
+    } catch(e) {}
+  }, 2000); // har 2 second
+}
+
+function stopPolling() {
+  if (pollInterval) { clearInterval(pollInterval); pollInterval = null; }
+}
+
+// Admin panel polling — pending requests refresh
+let adminPollInterval = null;
+function startAdminPolling() {
+  if (adminPollInterval) clearInterval(adminPollInterval);
+  adminPollInterval = setInterval(async () => {
+    const el = document.getElementById('apend');
+    if (!el) return;
+    try {
+      const nArr = await DB.getPlanReqs();
+      const wArr = await DB.getWithdrawReqs();
+      const pn = nArr.filter(n=>n.st==='pending').length;
+      const pw = wArr.filter(r=>r.st==='pending').length;
+      if(pn+pw>0){el.style.display='';el.textContent=`${pn+pw} pending`;}
+      else el.style.display='none';
+    } catch(e) {}
+  }, 4000);
+}
+function stopAdminPolling() {
+  if (adminPollInterval) { clearInterval(adminPollInterval); adminPollInterval = null; }
+}
+
+/* ── NOTIFICATION POPUP (alag toast se) ── */
+let notifTimeout;
+function showNotif(msg, type='ok') {
+  // Vibrate if supported
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  toast(msg, type);
+}
+
+
+/* ═══════════════════════════════════════════════
+   LUCKY WHEEL SYSTEM
+═══════════════════════════════════════════════ */
+const WHEEL_PRIZES = [
+  {label:'PKR 50',  val:50,   type:'cash', color:'#6366f1'},
+  {label:'PKR 100', val:100,  type:'cash', color:'#0891b2'},
+  {label:'PKR 200', val:200,  type:'cash', color:'#7c3aed'},
+  {label:'PKR 500', val:500,  type:'cash', color:'#be185d'},
+  {label:'PKR 1000',val:1000, type:'cash', color:'#d97706'},
+  {label:'PKR 1500',val:1500, type:'cash', color:'#16a34a'},
+  {label:'🎁 Gift', val:0,    type:'gift', color:'#dc2626'},
+  {label:'Try Again',val:0,   type:'none', color:'#6b7280'},
+];
+
+let wheelSpinning = false;
+let wheelCanvas = null;
+let wheelCurrentAngle = 0;
+
+function drawWheel(canvas, angle=0) {
+  const ctx = canvas.getContext('2d');
+  const cx = canvas.width/2, cy = canvas.height/2, r = cx-4;
+  const slices = WHEEL_PRIZES.length;
+  const arc = (2*Math.PI)/slices;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  WHEEL_PRIZES.forEach((p,i) => {
+    const startA = angle + i*arc - Math.PI/2;
+    const endA   = startA + arc;
+    // Slice
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,startA,endA);
+    ctx.closePath();
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.4)';
+    ctx.lineWidth=2;
+    ctx.stroke();
+    // Label
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.rotate(startA + arc/2);
+    ctx.textAlign='right';
+    ctx.fillStyle='#fff';
+    ctx.font='bold 11px Nunito,sans-serif';
+    ctx.shadowColor='rgba(0,0,0,.4)';
+    ctx.shadowBlur=3;
+    ctx.fillText(p.label, r-10, 4);
+    ctx.restore();
+  });
+  // Center circle
+  ctx.beginPath();
+  ctx.arc(cx,cy,28,0,2*Math.PI);
+  ctx.fillStyle='#1e1b4b';
+  ctx.fill();
+  ctx.strokeStyle='#c4b5fd';
+  ctx.lineWidth=3;
+  ctx.stroke();
+}
+
+function initWheel(canvasId) {
+  wheelCanvas = document.getElementById(canvasId);
+  if(!wheelCanvas) return;
+  wheelCanvas.width = 300;
+  wheelCanvas.height = 300;
+  drawWheel(wheelCanvas, 0);
+}
+
+async function spinWheel() {
+  if(wheelSpinning) return;
+  const u = await getUser(); if(!u) return;
+  if(!u.wheelAllowed) return toast('⚠️ Admin ne spin allow nahi kiya','warn');
+  if(u.wheelUsed) return toast('⚠️ Aap spin kar chuke hain','warn');
+
+  // Get admin-set target prize
+  const targetIdx = u.wheelTarget !== undefined ? u.wheelTarget : 7; // default: Try Again
+  const slices = WHEEL_PRIZES.length;
+  const arc = 360/slices;
+
+  // Calculate spin angle to land on targetIdx
+  // Pointer is at top (270deg). We want slice targetIdx to be at top.
+  const targetAngle = 360 - (targetIdx * arc) - arc/2;
+  const extraSpins = 5 * 360; // 5 full rotations
+  const finalAngle = extraSpins + targetAngle;
+
+  wheelSpinning = true;
+  document.getElementById('wheelSpinBtn').disabled = true;
+  document.getElementById('wheelSpinBtn').textContent = '...';
+
+  // Animate
+  const duration = 4000;
+  const startTime = performance.now();
+  const startAngle = wheelCurrentAngle;
+
+  function animate(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed/duration, 1);
+    // Ease out
+    const ease = 1 - Math.pow(1-progress, 4);
+    const currentDeg = startAngle + finalAngle * ease;
+    const radAngle = (currentDeg * Math.PI)/180;
+    drawWheel(wheelCanvas, radAngle);
+
+    if(progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      wheelCurrentAngle = currentDeg % 360;
+      wheelSpinning = false;
+      // Show result
+      setTimeout(()=>showWheelResult(targetIdx, u), 400);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+async function showWheelResult(idx, u) {
+  const prize = WHEEL_PRIZES[idx];
+  const el = document.getElementById('wheelResult');
+
+  // Mark as used
+  u.wheelUsed = true;
+  if(prize.type === 'cash' && prize.val > 0) {
+    u.bal = (u.bal||0) + prize.val;
+    u.earned = (u.earned||0) + prize.val;
+    u.msgs = [...(u.msgs||[]), mkMsg('admin', `🎡 Lucky Wheel! Aapne ${prize.label} jeeta! Balance mein add ho gaya! 🎉`, 'txt')];
+  }
+  await saveUser(u);
+
+  if(el) {
+    el.style.display='';
+    if(prize.type==='cash' && prize.val>0) {
+      el.innerHTML=`<div style="text-align:center;padding:1.5rem;background:linear-gradient(135deg,#6366f1,#4338ca);border-radius:20px;color:#fff">
+        <div style="font-size:3rem">🎉</div>
+        <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;margin:.4rem 0">${prize.label}</div>
+        <div style="opacity:.85;font-size:.88rem">Balance mein add ho gaya!</div>
+      </div>`;
+    } else if(prize.type==='gift') {
+      el.innerHTML=`<div style="text-align:center;padding:1.5rem;background:linear-gradient(135deg,#dc2626,#991b1b);border-radius:20px;color:#fff">
+        <div style="font-size:3rem">🎁</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;margin:.4rem 0">Gift!</div>
+        <div style="opacity:.85;font-size:.88rem">Admin se gift lein!</div>
+      </div>`;
+    } else {
+      el.innerHTML=`<div style="text-align:center;padding:1.5rem;background:linear-gradient(135deg,#6b7280,#4b5563);border-radius:20px;color:#fff">
+        <div style="font-size:3rem">😅</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;margin:.4rem 0">Try Again!</div>
+        <div style="opacity:.85;font-size:.88rem">Is baar qismat ne saath nahi diya</div>
+      </div>`;
+    }
+    document.getElementById('wheelSpinBtn').textContent = '✅ Done';
+  }
+  showNotif(prize.type==='cash'&&prize.val>0 ? `🎡 ${prize.label} jeeta!` : '😅 Try Again!',
+    prize.val>0?'ok':'warn');
+}
+
+// Admin: allow wheel for user + set target prize
+async function adminAllowWheel(ph) {
+  const targetSelect = document.getElementById('wheelTarget_'+ph);
+  const targetIdx = targetSelect ? parseInt(targetSelect.value) : 7;
+  const u = await DB.getUser(ph); if(!u) return;
+  u.wheelAllowed = true;
+  u.wheelUsed = false;
+  u.wheelTarget = targetIdx;
+  u.msgs=[...(u.msgs||[]), mkMsg('admin','🎡 Mubarak! Aapko Lucky Wheel spin karne ka mauka mila! Dashboard mein Lucky Wheel tab mein jao! 🎉','txt')];
+  await DB.saveUser(ph, u);
+  toast(`✅ ${u.name} ko wheel allow kar di! Prize: ${WHEEL_PRIZES[targetIdx].label}`);
+  renderAdmin();
+}
+
+// Admin: revoke wheel
+async function adminRevokeWheel(ph) {
+  const u = await DB.getUser(ph); if(!u) return;
+  u.wheelAllowed = false;
+  u.wheelUsed = false;
+  u.wheelTarget = undefined;
+  await DB.saveUser(ph, u);
+  toast('Wheel revoke kar di', 'warn');
+  renderAdmin();
+}
+
+window.addEventListener('load', async () => {
+  // Seedha start!
+  setTimeout(() => {
+    document.getElementById('loadScreen').classList.add('hide');
+    startApp();
+  }, 800);
+});
+</script>
+</body>
+</html>
